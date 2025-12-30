@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hydra Premium — Profesyonel Paket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: { 950: "#0f1929", 900: "#0a192f", 800: "#112240" },
+              gold: { 300: "#fcd34d", 400: "#fbbf24", 500: "#d4af37", glow: "rgba(251, 191, 36, 0.3)" }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            boxShadow: {
+              'gold': '0 4px 20px -2px rgba(212, 175, 55, 0.2)',
+              'gold-glow': '0 0 15px rgba(212, 175, 55, 0.4)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body {
+        background-color: #0f1929;
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #0f1929; }
+      ::-webkit-scrollbar-thumb { background: #1a3a52; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+      .gold-text {
+        background: linear-gradient(to right, #fbf7e3, #d4af37, #fbf7e3);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .glass-panel {
+        background: rgba(15, 25, 41, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(212, 175, 55, 0.15);
+      }
+
+      .nav-link { position: relative; }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: #d4af37;
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after { width: 100%; }
+
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .animate-slidedown { animation: slideDown 0.5s ease-out; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <img src="Resim1.png" alt="Hydra Logo" class="h-8 w-auto">
+                <span class="text-xl font-serif font-bold text-gold-400">Premium</span>
+            </div>
+            <a href="index.html" class="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold-500/10 border border-gold-500/30 text-slate-300 hover:text-gold-400 hover:border-gold-400 hover:bg-gold-500/20 transition-all duration-300 hover:shadow-gold-glow">
+                <i class="fas fa-arrow-left group-hover:scale-110 transition-transform"></i>
+                <span>Ana Sayfaya Dön</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gold-500/5 to-transparent border-b border-gold-500/20">
+        <div class="max-w-4xl mx-auto">
+            <div class="animate-slidedown">
+                <div class="inline-block px-4 py-2 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-sm font-semibold mb-6">
+                    <i class="fas fa-briefcase mr-2"></i>Profesyonel Paket
+                </div>
+                <h1 class="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                    Hydra Profesyonel: <span class="gold-text">AI Destekli Tasarruf</span>
+                </h1>
+                <p class="text-xl text-slate-300 mb-4 leading-relaxed max-w-3xl">
+                    Küçük ve orta ölçekli işletmeler için <strong>AI destekli tüketim tahmini ve anomali tespiti</strong>. Su Zekası™ teknolojisi ile %32.2 kaybı önleyin ve <strong>18 ayda yatırımınızı amorti edin</strong>.
+                </p>
+                <div class="flex items-center gap-2 text-gold-400 text-sm">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Ortalama ROI: 10 ay | Aylık Tasarruf: ₺4,500+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto space-y-12">
+            
+            <!-- Özellikler Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-chart-line text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-3">AI Destekli Tahmin</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Su Zekası™ motoru, 6-12 aylık tüketim verilerini analiz ederek <strong>sonraki 6 ay için ±5% doğrulukla tahmin</strong> yapar. Anomalileri önceden tespit edin.
+                    </p>
+                    <div class="bg-navy-800/50 rounded p-3 border border-gold-500/20">
+                        <p class="text-xs text-slate-400 mb-1">Örnek:</p>
+                        <p class="text-sm text-gold-300">Işletmede normalden %15 fazla su tüketimi = <strong>24 saat öncesinden uyarı</strong></p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-hourglass-half text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-3">18 Ayda Amorti</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Ortalama <strong>₺48,000 yatırım</strong> ile <strong>₺4,500 aylık tasarruf</strong> yapın. İlk 18 ayda tüm maliyetleri geri kazanın.
+                    </p>
+                    <div class="bg-navy-800/50 rounded p-3 border border-gold-500/20">
+                        <p class="text-xs text-slate-400 mb-1">Geri Dönem Hesaplaması:</p>
+                        <p class="text-sm text-gold-300">₺48,000 / ₺4,500 = <strong>10.6 ay</strong> (6 ayda karşılaştığını dahi geçebilir)</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-brain text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-2">İleri Analitikler</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Su Zekası™ yapay zekası her işletmeye özgü tüketim anomalilerini tespit eder. Tahmin modelleriyle tasarruf hedefleri belirleyin.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-cubes text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-2">Retrofit IoT Altyapısı</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        10-25 akıllı sensör ile tam kapsama. LoRaWAN ağı sayesinde geniş alanları kapsayan, enerji verimli çözüm.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-percent text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-2">%32.2 Kayıp Önleme</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Ortalama <strong>%32.2 su kaybını</strong> tespit ve önleme. Operasyonel maliyetlerinizi keskin şekilde azaltın.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-xl p-6 border border-gold-500/30 hover:border-gold-400 transition-all">
+                    <i class="fas fa-chart-bar text-gold-400 text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold text-gold-400 mb-2">Web Paneli & API</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Entegre web paneli ve REST API. Kendi sistemlerinizle bağlantı kurun, otomatik raporlar alın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Teknik Özellikler -->
+            <div class="glass-panel rounded-2xl p-8 border border-gold-500/20">
+                <h2 class="text-3xl font-serif font-bold text-gold-400 mb-6">Teknik Özellikler</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-white mb-4 flex items-center gap-2">
+                            <span class="w-1 h-6 bg-gold-400 rounded"></span>
+                            Donanım & Ağ
+                        </h4>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span><strong>10-25 Adet</strong> Profesyonel Sensör</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span><strong>LoRaWAN</strong> veya WiFi Ağı</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Yüksek Çözünürlüklü Ölçüm (0.1L/saat)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Endüstriyel Sınıf Güvenilirlik</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white mb-4 flex items-center gap-2">
+                            <span class="w-1 h-6 bg-gold-400 rounded"></span>
+                            AI & İşleme
+                        </h4>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Su Zekası™ Motor (ML-tabanlı)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Gerçek Zamanlı Anomali Tespiti</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Tahmin Modelleri (6-12 ay)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-gold-400 mt-1"></i>
+                                <span>Otomatik Uyarı & Raporlama</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kurulum Süreci -->
+            <div class="glass-panel rounded-2xl p-8 border border-gold-500/20">
+                <h2 class="text-3xl font-serif font-bold text-gold-400 mb-6">Kurulum & Entegrasyon</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">1</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Sistem Tasarımı (3-5 Gün)</h3>
+                            <p class="text-slate-300">Tesisat haritası incelemesi, sensör konumlandırması, ağ tasarımı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">2</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Kurulum & Kalibrasyonu (1-2 Hafta)</h3>
+                            <p class="text-slate-300">Profesyonel kurulum ekibi. Her sensör kalibre ve test edilir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">3</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">AI Eğitimi (2-4 Hafta)</h3>
+                            <p class="text-slate-300">Su Zekası™ motoru işletmenizin tüketim patternini öğrenir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">4</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Eğitim & Destek (Süregelen)</h3>
+                            <p class="text-slate-300">Ekip eğitimi, özel raporlar, API entegrasyonu ve 24/7 destek.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- CTA Butonu -->
+            <div class="text-center py-8">
+                <a href="index.html" class="inline-block bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 px-8 py-4 rounded-lg font-bold hover:shadow-gold-glow transition transform hover:scale-105">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gold-500/20 py-8 px-4 bg-navy-900/50">
+        <div class="max-w-4xl mx-auto text-center text-slate-400 text-sm">
+            <p>&copy; 2025 Hydra Premium. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+*.mp4
+*.mov
+*.psd
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.zip
+backend1/node_modules/

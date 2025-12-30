@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hydra Premium — Akıllı Su Yönetimi</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hydra Premium: Retrofit IoT ve AI tabanlı su yönetimi sistemi. Yapay zeka ile sızıntı tespiti, %30 tasarruf rehberliği ve 18 ayda kendini amorti eden akıllı su çözümü." />
+    <meta name="keywords" content="akıllı su yönetimi, IoT su sistemi, yapay zeka su tasarrufu, sızıntı tespiti, retrofit IoT, LoRaWAN, su kaybı önleme, Hydra" />
+    <meta name="author" content="Hydra Innovation Labs" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://hydrapremium.com/" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hydrapremium.com/" />
+    <meta property="og:title" content="Hydra Premium — Retrofit IoT ve AI Tabanlı Su Yönetimi" />
+    <meta property="og:description" content="Yapay zeka destekli sızıntı tespiti ve %32.2 su kaybı önleme ile ortalama 18 ayda kendini amorti eden akıllı su yönetim sistemi." />
+    <meta property="og:image" content="https://hydrapremium.com/Resim1.png" />
+    <meta property="og:image:alt" content="Hydra Premium - Akıllı Su Yönetimi Sistemi" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Hydra Premium" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hydrapremium.com/" />
+    <meta name="twitter:title" content="Hydra Premium — Retrofit IoT ve AI Tabanlı Su Yönetimi" />
+    <meta name="twitter:description" content="Yapay zeka destekli sızıntı tespiti ve %32.2 su kaybı önleme ile ortalama 18 ayda kendini amorti eden akıllı su yönetim sistemi." />
+    <meta name="twitter:image" content="https://hydrapremium.com/Resim1.png" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: { 950: "#0f1929", 900: "#0a192f", 800: "#112240" },
+              gold: { 300: "#fcd34d", 400: "#fbbf24", 500: "#d4af37", glow: "rgba(251, 191, 36, 0.3)" }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            boxShadow: {
+              'gold': '0 4px 20px -2px rgba(212, 175, 55, 0.2)',
+              'gold-glow': '0 0 15px rgba(212, 175, 55, 0.4)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body {
+        background-color: #0f1929;
+        color: #e2e8f0;
+        overflow-x: hidden;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+        background-repeat: repeat;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #0f1929; }
+      ::-webkit-scrollbar-thumb { background: #1a3a52; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+      /* Altın Yazı Efekti */
+      .gold-text {
+        background: linear-gradient(to right, #fbf7e3, #d4af37, #fbf7e3);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-size: 200% auto;
+        animation: shine 5s linear infinite;
+      }
+
+      /* Glass Panel */
+      .glass-panel {
+        background: rgba(15, 25, 41, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(212, 175, 55, 0.15);
+      }
+
+      /* Hareketli Kartlar (3D Tilt için hazır) */
+      .glass-card {
+        background: linear-gradient(145deg, rgba(17, 34, 64, 0.6), rgba(15, 25, 41, 0.8));
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+      }
+
+      .glass-card:hover {
+        border-color: #d4af37;
+        box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+      }
+
+      /* Nav Link Alt Çizgisi */
+      .nav-link { position: relative; }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: #d4af37;
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after { width: 100%; }
+
+      /* Animasyonlar */
+      @keyframes shine { 
+        0% { background-position: 200% center; } 
+        100% { background-position: -200% center; } 
+      }
+      @keyframes float { 
+        0%, 100% { transform: translateY(0); } 
+        50% { transform: translateY(-10px); } 
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideInFromRight {
+        from {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes wave {
+        0% { transform: translateX(0) translateY(0); }
+        50% { transform: translateX(-25%) translateY(-5%); }
+        100% { transform: translateX(0) translateY(0); }
+      }
+      @keyframes pulse-glow {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+      }
+      @keyframes radar-pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(2.5); opacity: 0; }
+      }
+      @keyframes expand-ring {
+        0% { transform: scale(0.8); opacity: 0.6; }
+        100% { transform: scale(2); opacity: 0; }
+      }
+      @keyframes particle-float {
+        0%, 100% { transform: translateY(0); opacity: 1; }
+        50% { transform: translateY(-15px); opacity: 0.3; }
+      }
+      @keyframes icon-glow {
+        0%, 100% { filter: brightness(1) drop-shadow(0 0 0px rgba(212, 175, 55, 0)); }
+        50% { filter: brightness(1.5) drop-shadow(0 0 8px rgba(212, 175, 55, 0.6)); }
+      }
+      @keyframes shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      @keyframes progress-fill {
+        from { width: 0%; }
+        to { width: 30%; }
+      }
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes glow-pulse {
+        0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+        50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+      }
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .glow-btn {
+        animation: glow-pulse 2s ease-in-out infinite;
+      }
+      .glow-btn:hover {
+        animation: none;
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.6) !important;
+      }
+      
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      .animate-slide-down { animation: slideDown 0.3s ease-out forwards; }
+      .animate-slide-in { animation: slideInFromRight 0.3s ease-out forwards; }
+      .animate-wave { animation: wave 8s ease-in-out infinite; }
+      .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+      .animate-progress { animation: progress-fill 3s ease-out forwards; }
+      .animate-slideInUp { animation: slideInUp 0.5s ease-out forwards; }
+
+      /* Preloader */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #0f1929;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease;
+      }
+
+      /* Scroll Progress Bar */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: #d4af37;
+        z-index: 100;
+        width: 0%;
+        box-shadow: 0 0 10px #d4af37;
+      }
+
+      /* Modal Overlay and Content */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: none; /* toggled via JS */
+        background: rgba(2, 6, 23, 0.6); /* very dark transparent */
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+      }
+      .modal-overlay.show { display: flex; }
+      .modal-container {
+        margin: auto;
+        width: min(100%, 900px);
+        background: rgba(15, 25, 41, 0.8);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+        overflow: hidden;
+        transform: scale(0.96);
+        opacity: 0;
+        transition: transform 220ms ease, opacity 220ms ease;
+      }
+      .modal-container.enter { transform: scale(1); opacity: 1; }
+      .modal-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 20px; border-bottom: 1px solid rgba(212,175,55,0.15);
+      }
+      .modal-title { color: #fbbf24; font-weight: 700; }
+      .modal-close {
+        color: #fbbf24; background: transparent; border: none; cursor: pointer;
+        font-size: 18px; line-height: 1; padding: 6px; border-radius: 8px;
+      }
+      .modal-close:hover { filter: drop-shadow(0 0 6px rgba(212,175,55,0.7)); }
+      .modal-body { padding: 18px 20px; max-height: 70vh; overflow: auto; }
+      #modalContent h1, #modalContent h2, #modalContent h3 { color: #fbbf24; }
+      #modalContent p, #modalContent li, #modalContent span { color: #e5e7eb; }
+      #modalSpinner { color: #fbbf24; opacity: 0.85; }
+
+      /* CTA hover effects */
+      .glow-cta { position: relative; transition: box-shadow 180ms ease, transform 180ms ease; }
+      .glow-cta i.fa-arrow-right { transition: transform 180ms ease; }
+      .glow-cta:hover { box-shadow: 0 0 18px rgba(212, 175, 55, 0.6), inset 0 0 6px rgba(212, 175, 55, 0.35); }
+      .glow-cta:hover i.fa-arrow-right { transform: translateX(5px); }
+
+      /* Hero background video */
+      .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.45;
+        filter: brightness(0.60) contrast(1.08) saturate(1.05);
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+      }
+
+      /* VanillaTilt card icon float on hover */
+      .glass-card i { transition: transform 200ms ease; will-change: transform; }
+      .glass-card:hover i { transform: translateY(-3px); }
+
+      /* System status indicator */
+      .status-pulse {
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+        50% { opacity: 0.5; box-shadow: 0 0 4px rgba(34, 197, 94, 0.3); }
+      }
+      .status-tooltip {
+        position: absolute;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        transform: translateX(-50%) translateY(4px);
+        background: rgba(15, 25, 41, 0.95);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 8px;
+        padding: 8px 12px;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+        pointer-events: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 100;
+      }
+      .status-tooltip::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+        border-top-color: rgba(15, 25, 41, 0.95);
+      }
+      .status-container:hover .status-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Header Scroll State */
+      nav {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      nav .glass-panel {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      }
+      nav.scrolled .glass-panel {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(15, 25, 41, 0.85);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+      }
+
+      /* Language Selector */
+      .lang-selector {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #94a3b8;
+        transition: color 0.3s ease;
+      }
+      .lang-selector span {
+        cursor: pointer;
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+      }
+      .lang-selector span:hover {
+        color: #fbbf24;
+        text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+      }
+      .lang-selector span.active {
+        color: #fbbf24;
+        font-weight: 700;
+      }
+      .lang-separator {
+        color: rgba(148, 163, 184, 0.3);
+      }
+
+      /* User Icon */
+      .user-icon {
+        font-size: 1.5rem;
+        color: #94a3b8;
+        cursor: pointer;
+        transition: color 0.3s ease, filter 0.3s ease;
+      }
+      .user-icon:hover {
+        color: #fbbf24;
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+      }
+      #neden-hydra::after {
+        content: none;
+      }
+
+      /* Section Blending: yumuşak bölüm geçişleri */
+      section {
+        position: relative;
+        z-index: 0; /* arka planın üstünde, blend katmanının konteyneri */
+      }
+      section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 150px;
+        background: linear-gradient(to bottom, #0f1929 0%, rgba(15, 25, 41, 0.85) 40%, rgba(15, 25, 41, 0.5) 70%, rgba(15, 25, 41, 0) 100%);
+        pointer-events: none;
+        z-index: 0; /* içerik altında kalsın */
+      }
+      /* İçerik katmanı: metin ve etkileşimler her zaman üstte */
+      section > * {
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+    
+    <!-- Ambient Glow Spheres -->
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <div class="ambient-orb ambient-orb-4"></div>
+    
+    <!-- Preloader devre dışı -->
+    <div id="preloader" style="display: none;">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-gold-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <h2 class="text-white font-serif font-bold text-xl tracking-widest animate-pulse text-gold-400" data-i18n="nav.brand">HYDRA</h2>
+        </div>
+    </div>
+
+    <div id="scroll-progress"></div>
+
+    <nav class="fixed w-full z-50 top-0 p-4" data-aos="fade-down">
+      <div class="glass-panel max-w-7xl mx-auto rounded-full px-8 py-4 flex justify-between items-center shadow-gold">
+        <div class="flex items-center gap-3">
+          <img src="Resim1.png" alt="Hydra Logo" class="h-8 w-auto">
+          <span class="font-serif text-2xl font-bold text-white tracking-wide" data-i18n="nav.brand">HYDRA</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+          <a href="#neden-hydra" class="nav-link hover:text-gold-400 transition" data-i18n="nav.whyHydra">Neden HYDRA?</a>
+          <a href="#options" class="nav-link hover:text-gold-400 transition" data-i18n="nav.solutions">Çözümler</a>
+          <a href="#how-it-works" class="nav-link hover:text-gold-400 transition" data-i18n="nav.howItWorks">Nasıl Çalışır?</a>
+          <a href="#pricing" class="nav-link hover:text-gold-400 transition" data-i18n="nav.pricing">Fiyatlandırma</a>
+        </div>
+        
+        <!-- Desktop Button + Mobile Hamburger -->
+        <div class="flex items-center gap-4">
+          <!-- Live System Status -->
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-900/60 border border-emerald-500/30 relative status-container">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+            <span class="text-[11px] text-slate-300 font-medium" data-i18n="nav.systemStatus">Sistem Aktif: 2M+ Veri/Gün</span>
+            <div class="status-tooltip">
+              <div class="text-emerald-400 text-xs font-bold mb-1" data-i18n="nav.systemReliability">✓ %99.9 Güvenilirlik</div>
+              <div class="text-slate-400 text-[10px]" data-i18n="nav.systemTooltip">Kesintisiz izleme aktif</div>
+            </div>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="hidden md:flex lang-selector">
+            <span class="active" data-lang="tr" onclick="changeLanguage('tr')">TR</span>
+            <span class="lang-separator">|</span>
+            <span data-lang="en" onclick="changeLanguage('en')">EN</span>
+          </div>
+
+          <!-- Demo Request Button -->
+          <a href="#demo-request" class="bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-gold-glow transition transform hover:scale-105" data-i18n="nav.demoRequest">
+            Demo İste
+          </a>
+          
+          <!-- Hamburger Menu for Mobile -->
+          <button id="mobile-menu-toggle" class="md:hidden text-gold-400 hover:text-gold-300 transition-all text-2xl relative group" aria-label="Mobil menüyü aç">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+            <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-gold-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-gold-glow"></span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Mobile Menu Panel -->
+      <div id="mobile-menu" class="hidden md:hidden fixed top-24 left-0 right-0 z-40 animate-slide-in">
+        <div class="bg-gradient-to-b from-navy-900 to-navy-950 border-b-2 border-gold-500/40 shadow-2xl">
+          <div class="max-w-7xl mx-auto px-6 py-6 space-y-4">
+            <a href="#neden-hydra" class="mobile-menu-link block px-4 py-3 text-gold-400 hover:text-gold-300 hover:bg-gold-500/10 rounded-lg transition">
+              <i class="fas fa-question-circle mr-3" aria-hidden="true"></i> <span data-i18n="nav.whyHydra">Neden HYDRA?</span>
+            </a>
+            <a href="#options" class="mobile-menu-link block px-4 py-3 text-gold-400 hover:text-gold-300 hover:bg-gold-500/10 rounded-lg transition">
+              <i class="fas fa-briefcase mr-3" aria-hidden="true"></i> <span data-i18n="nav.solutions">Çözümler</span>
+            </a>
+            <a href="#how-it-works" class="mobile-menu-link block px-4 py-3 text-gold-400 hover:text-gold-300 hover:bg-gold-500/10 rounded-lg transition">
+              <i class="fas fa-cogs mr-3" aria-hidden="true"></i> <span data-i18n="nav.howItWorks">Nasıl Çalışır?</span>
+            </a>
+            <a href="#pricing" class="mobile-menu-link block px-4 py-3 text-gold-400 hover:text-gold-300 hover:bg-gold-500/10 rounded-lg transition">
+              <i class="fas fa-tag mr-3" aria-hidden="true"></i> <span data-i18n="nav.pricing">Fiyatlandırma</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+      <video class="hero-video" src="hydra.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="absolute top-20 left-10 w-96 h-96 bg-blue-900/20 rounded-full blur-[100px]"></div>
+      <div class="absolute bottom-20 right-10 w-80 h-80 bg-gold-500/10 rounded-full blur-[100px]"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+        <div class="space-y-8" data-aos="fade-right">
+          <div class="inline-block px-4 py-1 rounded-full border border-gold-500/30 bg-gold-500/5 text-gold-400 text-xs font-bold tracking-wider mb-2" data-i18n="hero.badge">YENİ NESİL IOT TEKNOLOJİSİ</div>
+          <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-tight">
+            <span data-i18n="hero.title1">Suyun Değerini</span> <br />
+            <span class="gold-text" data-i18n="hero.title2">Altın Gibi</span> <span data-i18n="hero.title3">Koru.</span>
+          </h1>
+          <p class="text-slate-400 text-lg leading-relaxed max-w-lg" data-i18n="hero.subtitle">
+            Hydra, yapay zeka destekli sensörleriyle su sızıntılarını milisaniyeler içinde tespit eder.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#demo-request" class="bg-gold-500 text-navy-950 px-8 py-4 rounded-lg font-bold hover:bg-gold-400 transition shadow-gold-glow" data-i18n="hero.ctaExplore">Demo Talep Et</a>
+            <a href="hydravid.mp4" target="_blank" rel="noopener noreferrer" class="glass-panel px-8 py-4 rounded-lg font-bold text-white hover:bg-white/5 transition flex items-center gap-2"><i class="fas fa-play text-gold-400" aria-hidden="true"></i> <span data-i18n="hero.ctaVideo">Tanıtım Videosu</span></a>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="how-it-works" class="py-24 relative bg-navy-900/10">
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <h2 class="text-3xl md:text-5xl font-serif font-bold text-white">
+            <span data-i18n="howItWorks.sectionTitle">Nasıl Çalışır?</span>
+          </h2>
+          <p class="text-slate-400 mt-4 max-w-2xl mx-auto" data-i18n="howItWorks.sectionSubtitle">
+            Retrofit IoT mimarisi, sahadan buluta kesintisiz veri akışı ve AI destekli karar süreçleriyle su kayıplarını milisaniyelerde yakalar.
+          </p>
+        </div>
+
+        
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+          <!-- Adım 1 -->
+          <div class="glass-card p-6 rounded-3xl border border-gold-500/20 shadow-gold" data-aos="fade-up" data-aos-delay="50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-400/10 border border-gold-500/40 flex items-center justify-center">
+                <i class="fas fa-wrench text-2xl text-gold-400" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gold-300 font-semibold">01</p>
+                <h3 class="text-xl font-serif font-bold text-white" data-i18n="howItWorks.step1Title">Retrofit Kurulum</h3>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed" data-i18n="howItWorks.step1Desc">
+              15 dakikada kolay montaj, mevcut şebekeye dokunmadan devreye alma.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-200 text-xs font-semibold" data-i18n="howItWorks.installTime">15 dakikada montaj</span>
+              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-200 text-xs font-semibold" data-i18n="howItWorks.batteryLife">10+ yıl pil ömrü</span>
+            </div>
+          </div>
+
+          <!-- Adım 2 -->
+          <div class="glass-card p-6 rounded-3xl border border-gold-500/20 shadow-gold" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-400/10 border border-gold-500/40 flex items-center justify-center">
+                <i class="fas fa-signal text-2xl text-gold-400" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gold-300 font-semibold">02</p>
+                <h3 class="text-xl font-serif font-bold text-white" data-i18n="howItWorks.step2Title">Hücresel/LoRaWAN Veri İletimi</h3>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed" data-i18n="howItWorks.step2Desc">
+              Sensör verisi hücresel veya LoRaWAN üzerinden güvenli şekilde buluta akar, paket kaybı ve veri boşluğu olmadan.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-200 text-xs font-semibold">LTE / NB-IoT / LoRaWAN</span>
+            </div>
+          </div>
+
+          <!-- Adım 3 -->
+          <div class="glass-card p-6 rounded-3xl border border-gold-500/20 shadow-gold" data-aos="fade-up" data-aos-delay="250">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-400/10 border border-gold-500/40 flex items-center justify-center">
+                <i class="fas fa-brain text-2xl text-gold-400" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gold-300 font-semibold">03</p>
+                <h3 class="text-xl font-serif font-bold text-white" data-i18n="howItWorks.step3Title">AI Karar Destek Sistemi</h3>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed" data-i18n="howItWorks.step3Desc">
+              Yapay zeka, sızıntıları milisaniyeler içinde tespit eder; alarmlar, aksiyon önerileri ve otomatik raporlar üretir.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-200 text-xs font-semibold" data-i18n="howItWorks.detectionSpeed">ms içinde tespit</span>
+              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-200 text-xs font-semibold">Anomali + Tahmin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="neden-hydra" class="py-24 relative overflow-hidden" style="background-color: #0f1929;">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Sol Taraf -->
+          <div data-aos="fade-right" class="space-y-8 relative">
+            
+            <div class="relative z-10">
+              <h2 class="text-5xl font-serif font-bold text-white mb-6">
+                <span data-i18n="whyHydra.title">Neden</span> <span class="text-gold-400" data-i18n="whyHydra.titleHighlight">HYDRA?</span>
+              </h2>
+              <div class="border-l-4 border-gold-500 pl-6 py-4 rounded-r-lg glass-panel" style="background-color: #0f1929;">
+                <p class="text-lg text-slate-300 leading-relaxed" data-i18n="whyHydra.quote">
+                  <span class="font-bold text-gold-400">"Türkiye su zengini bir ülke değildir."</span>
+                </p>
+                <p class="text-slate-400 text-sm mt-3" data-i18n="whyHydra.quoteDescription">
+                  Ortalama su kaynağımız dünya ortalamasının altında olup, iklim değişikliği ile birlikte bu kaynaklar hızla azalmaktadır. 
+                  Her damla önem taşırken, Hydra'nın akıllı teknolojisi suyunuzu korur ve tasarruf ettirir.
+                </p>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500 flex items-center justify-center text-gold-400 flex-shrink-0 mt-1">
+                  <i class="fas fa-check text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold" data-i18n="whyHydra.feature1Title">Gerçek Zamanlı İzleme</h4>
+                  <p class="text-slate-400 text-sm" data-i18n="whyHydra.feature1Desc">Sızıntıları saniye içinde tespit edin</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500 flex items-center justify-center text-gold-400 flex-shrink-0 mt-1">
+                  <i class="fas fa-check text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold" data-i18n="whyHydra.feature2Title">Yapay Zeka Analizi</h4>
+                  <p class="text-slate-400 text-sm" data-i18n="whyHydra.feature2Desc">Tasarruf fırsatlarını otomatik olarak bulun</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500 flex items-center justify-center text-gold-400 flex-shrink-0 mt-1">
+                  <i class="fas fa-check text-sm"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold" data-i18n="whyHydra.feature3Title">Çevre Dostu Çözüm</h4>
+                  <p class="text-slate-400 text-sm" data-i18n="whyHydra.feature3Desc">Geleceğe karşı sorumlu su yönetimi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Taraf: Tasarruf Hesaplayıcı -->
+          <div data-aos="fade-left" class="h-full flex items-center">
+            <div class="w-full bg-navy-900 border-2 border-gold-500 rounded-2xl p-8 shadow-lg" style="box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);">
+              <h3 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                <i class="fas fa-calculator text-gold-400" aria-hidden="true"></i> <span data-i18n="calculator.title">Tasarruf Hesaplayıcı</span>
+              </h3>
+              <p class="text-slate-400 text-sm mb-8" data-i18n="calculator.subtitle">Aylık su faturanız ile yıllık kazancınızı hesaplayın</p>
+
+              <div class="space-y-6">
+                <!-- Input Alanı -->
+                <div>
+                  <label class="block text-white font-semibold mb-3" data-i18n="calculator.inputLabel">Aylık Su Faturası (₺)</label>
+                  <div class="relative">
+                    <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500 font-bold">₺</span>
+                    <input 
+                      type="number" 
+                      id="monthlyBill" 
+                      placeholder="Örn: 250" 
+                      data-i18n-placeholder="calculator.inputPlaceholder"
+                      class="w-full bg-navy-800 border border-gold-500/30 rounded-lg py-3 pl-8 pr-4 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition"
+                      value="250"
+                    />
+                  </div>
+                </div>
+
+                <!-- Hesapla Butonu -->
+                <button 
+                  onclick="calculateSavings()"
+                  class="w-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold py-3 rounded-lg hover:shadow-gold-glow transition transform hover:scale-105"
+                >
+                  <i class="fas fa-calculator mr-2"></i> <span data-i18n="calculator.buttonCalculate">Hesapla</span>
+                </button>
+
+                <!-- Sonuç Alanı -->
+                <div id="savingsResult" class="hidden bg-navy-800 border border-gold-500/50 rounded-lg p-6 space-y-4">
+                  <div class="text-center">
+                    <p class="text-slate-400 text-sm mb-2" data-i18n="calculator.yearlySavings">Yıllık Su Tasarrufu (%30)</p>
+                    <div class="text-4xl font-bold text-gold-400 font-mono">
+                      ₺<span id="savingsAmount">900</span>
+                    </div>
+                  </div>
+                  
+                  <div class="pt-4 border-t border-gold-500/30 space-y-3">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-400" data-i18n="calculator.monthlyBill">Aylık Fatura:</span>
+                      <span class="text-white font-semibold">₺<span id="resultMonthly">250</span></span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-400" data-i18n="calculator.monthlySavings">Aylık Tasarruf (%30):</span>
+                      <span class="text-gold-400 font-semibold">₺<span id="resultMonthlySavings">75</span></span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-400" data-i18n="calculator.yearlySavings">Yıllık Tasarruf:</span>
+                      <span class="text-gold-400 font-semibold">₺<span id="resultYearlySavings">900</span></span>
+                    </div>
+                    <div class="flex justify-between text-sm bg-gold-500/10 px-3 py-2 rounded">
+                      <span class="text-slate-300" data-i18n="calculator.fiveYearSavings">5 Yılda Kazanç:</span>
+                      <span class="text-gold-300 font-bold">₺<span id="resultFiveYear">4500</span></span>
+                    </div>
+                  </div>
+
+                  <div class="bg-gold-500/10 border border-gold-500/30 rounded-lg p-4 text-center">
+                    <p class="text-gold-300 text-sm font-semibold">
+                      <i class="fas fa-leaf mr-2"></i> <span data-i18n="calculator.waterSavingsPrefix">Yılda</span> <span id="resultKL">2.7</span> <span data-i18n="calculator.waterSavingsSuffix">milyon litre su tasarrufu!</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- İlk Durum Mesajı -->
+                <div id="initialMessage" class="text-center py-8">
+                  <div class="text-6xl mb-4 opacity-50">💧</div>
+                  <p class="text-slate-400" data-i18n="calculator.initialMessage">Aylık fatura miktarını girin ve hesaplayın</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="dashboard" class="py-20 relative bg-navy-900/30">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12" data-aos="fade-up">
+              <h2 class="text-3xl font-serif font-bold text-white"><span data-i18n="dashboard.sectionTitle">Canlı Sistem</span> <span class="text-gold-400" data-i18n="dashboard.sectionHighlight">Verileri</span></h2>
+              <div class="flex items-center gap-2"><span class="animate-ping inline-flex h-3 w-3 rounded-full bg-gold-400 opacity-75"></span><span class="text-gold-400 font-mono text-sm" data-i18n="dashboard.statusOnline">Sistem Online</span></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 rounded-2xl border-t border-gold-500/50" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-slate-400 text-sm" data-i18n="dashboard.pressureTitle">Şebeke Basıncı</h3>
+                    <div class="flex items-baseline gap-1 mt-2">
+                        <span class="text-4xl font-bold text-white font-mono" id="pressureVal">4.2</span>
+                      <span class="text-sm text-slate-500" data-i18n="dashboard.pressureUnit">Bar</span>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border-t border-gold-500/50" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-slate-400 text-sm" data-i18n="dashboard.flowTitle">Su Akış Hızı</h3>
+                    <div class="flex items-baseline gap-1 mt-2">
+                        <span class="text-4xl font-bold text-white font-mono" id="flowVal">12.5</span>
+                      <span class="text-sm text-slate-500" data-i18n="dashboard.flowUnit">L/dk</span>
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border-t border-gold-500/50 md:col-span-2" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-white font-bold text-lg"><i class="fas fa-shield-alt text-gold-400 mr-2" aria-hidden="true"></i><span data-i18n="dashboard.securityTitle">Hydra Güvenlik Kalkanı</span></h3>
+                    <p class="text-slate-400 text-xs mt-1" data-i18n="dashboard.securityDesc">AES-256 Şifreleme Aktif. Tehdit bulunamadı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="options" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <h2 class="text-3xl md:text-5xl font-serif font-bold mb-4"><span data-i18n="options.sectionTitle">Sınırsız</span> <span class="text-gold-400" data-i18n="options.sectionHighlight">Kontrol</span> <span data-i18n="options.sectionSuffix">Seçenekleri</span></h2>
+          <p class="text-slate-400" data-i18n="options.sectionSubtitle">Hydra ekosistemi ihtiyacınız olan tüm modülleri tek ekranda sunar.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+          <div class="glass-card md:col-span-2 md:row-span-2 rounded-3xl p-8 flex flex-col group relative overflow-hidden bg-slate-900/50 backdrop-blur-xl border border-slate-700/50" data-aos="fade-up" data-tilt>
+            
+            <!-- Status Header -->
+            <div class="flex items-center justify-between mb-6 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
+                <span class="text-xs font-semibold text-emerald-400 tracking-wide uppercase"><span data-i18n="options.statusLabel">Durum:</span> <span data-i18n="options.statusAnalyzing">Analiz ediliyor</span></span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <i class="fas fa-clock"></i>
+                <span data-i18n="options.statusRealtime">Gerçek zamanlı</span>
+              </div>
+            </div>
+
+            <!-- Ana İçerik -->
+            <div class="flex-1 flex flex-col relative z-10">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500/20 to-gold-400/10 border border-gold-500/30 flex items-center justify-center group-hover:scale-110 transition">
+                  <i class="fas fa-brain text-2xl text-gold-400" aria-label="Yapay zeka analitik merkezi ikonu"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white" data-i18n="options.mainCardTitle">AI Analitik Merkezi</h3>
+                  <p class="text-xs text-slate-500" data-i18n="options.mainCardSubtitle">Smart Water Analytics</p>
+                </div>
+              </div>
+
+              <!-- Mini Chart.js Line Graph -->
+              <div class="flex-1 bg-navy-900/40 rounded-2xl p-4 border border-gold-500/20 mb-4 backdrop-blur-sm">
+                <div class="flex justify-between items-center mb-3">
+                  <span class="text-xs text-slate-400 font-medium" data-i18n="options.trendTitle">Su Tüketim Trendi</span>
+                  <span class="text-xs text-gold-400 font-mono" data-i18n="options.trendRange">7 Günlük</span>
+                </div>
+                <div class="h-32">
+                  <canvas id="miniBentoChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Modern Progress Bar -->
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs text-slate-400 font-semibold" data-i18n="options.savingsGoal">Tasarruf Hedefi</span>
+                  <span class="text-sm text-gold-400 font-bold" data-i18n="options.savingsGoalValue">30%</span>
+                </div>
+                <div class="w-full bg-gold-500/20 h-3 rounded-full overflow-hidden relative backdrop-blur-sm">
+                  <div class="bg-gold-500 h-full rounded-full animate-progress relative shadow-[0_0_15px_rgba(212,175,55,0.6)]" style="width: 30%;">
+                    <div class="absolute right-0 top-0 w-3 h-3 bg-gold-300 rounded-full shadow-[0_0_10px_rgba(251,191,36,0.8)] animate-pulse"></div>
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-500 flex items-center gap-1">
+                  <i class="fas fa-chart-line text-gold-400"></i>
+                  <span data-i18n="options.aiAnalysisActive">Gerçek zamanlı AI analizi aktif</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card md:col-span-1 rounded-3xl p-6 hover:bg-navy-800/50 relative overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-tilt style="background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.15), transparent 70%);">
+            <!-- Radar Pulse Animasyonu -->
+            <div class="absolute top-6 left-6 w-12 h-12 flex items-center justify-center">
+              <div class="absolute w-full h-full rounded-full border-2 border-gold-400 animate-[radar-pulse_2s_ease-out_infinite]"></div>
+              <div class="absolute w-full h-full rounded-full border-2 border-gold-400 animate-[radar-pulse_2s_ease-out_infinite_0.5s]"></div>
+              <div class="absolute w-full h-full rounded-full border-2 border-gold-400 animate-[radar-pulse_2s_ease-out_infinite_1s]"></div>
+              <i class="fas fa-shield-alt text-2xl text-gold-400 relative z-10" aria-label="Sızıntı tespiti radar sistemi ikonu"></i>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white mt-16 mb-4" data-i18n="options.leakShieldTitle">Sızıntı Kalkanı</h3>
+            
+            <!-- Mockup Bildirim Penceresi -->
+            <div class="bg-navy-900/80 backdrop-blur-sm border border-gold-500/40 rounded-lg p-3 mt-4">
+              <div class="flex items-start gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-1.5 animate-pulse"></div>
+                <div class="flex-1">
+                  <p class="text-xs text-slate-300 leading-relaxed" data-i18n="options.leakDetection">Sızıntı tespiti yapılıyor...</p>
+                  <p class="text-xs text-gold-400 font-semibold mt-1"><span data-i18n="options.leakStatus">Durum:</span> <span class="text-green-400" data-i18n="options.leakSafe">Güvenli</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card md:col-span-1 rounded-3xl p-6 hover:bg-navy-800/50 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-tilt>
+            <!-- Genişleyen Halkalar (LoRaWAN 10km Menzil) -->
+            <div class="absolute top-6 left-6 w-12 h-12 flex items-center justify-center">
+              <div class="absolute w-full h-full rounded-full border border-gold-400/60 animate-[expand-ring_3s_ease-out_infinite]"></div>
+              <div class="absolute w-full h-full rounded-full border border-gold-400/60 animate-[expand-ring_3s_ease-out_infinite_1s]"></div>
+              <div class="absolute w-full h-full rounded-full border border-gold-400/60 animate-[expand-ring_3s_ease-out_infinite_2s]"></div>
+              <i class="fas fa-wifi text-2xl text-gold-400 relative z-10" aria-label="LoRaWAN kablosuz iletişim gateway ikonu"></i>
+            </div>
+            
+            <!-- Bağlı Cihazlar Sayacı -->
+            <div class="absolute top-4 right-4 bg-navy-900/80 backdrop-blur-sm border border-gold-500/30 rounded-lg px-2.5 py-1.5">
+              <p class="text-[10px] text-slate-400 leading-none" data-i18n="options.connectedDevicesLabel">Bağlı Cihazlar</p>
+              <p class="text-sm text-gold-400 font-bold leading-none mt-0.5" data-i18n="options.connectedDevicesValue">500+</p>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white mt-16" data-i18n="options.remoteAccessTitle">Uzaktan Erişim</h3>
+            
+            <!-- Veri Alışverişi Parçacıkları -->
+            <div class="flex gap-1 mt-4 justify-center">
+              <div class="w-1 h-1 rounded-full bg-gold-400 animate-[particle-float_2s_ease-in-out_infinite]"></div>
+              <div class="w-1 h-1 rounded-full bg-gold-400 animate-[particle-float_2s_ease-in-out_infinite_0.3s]"></div>
+              <div class="w-1 h-1 rounded-full bg-gold-400 animate-[particle-float_2s_ease-in-out_infinite_0.6s]"></div>
+              <div class="w-1 h-1 rounded-full bg-gold-400 animate-[particle-float_2s_ease-in-out_infinite_0.9s]"></div>
+              <div class="w-1 h-1 rounded-full bg-gold-400 animate-[particle-float_2s_ease-in-out_infinite_1.2s]"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 text-center mt-2">Veri Senkronizasyonu Aktif</p>
+            <p class="text-[10px] text-slate-500 text-center mt-2" data-i18n="options.dataSync">Veri Senkronizasyonu Aktif</p>
+          </div>
+          <div class="glass-card md:col-span-2 rounded-3xl p-6 relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300" data-tilt>
+            <div class="flex items-center gap-6">
+              <div class="flex-1">
+                <h3 class="text-xl font-bold text-white mb-2" data-i18n="options.integrationTitle">Entegrasyon Modülü</h3>
+                <p class="text-slate-400 text-sm" data-i18n="options.integrationDesc">Google Home, Alexa ve Apple HomeKit ile uyumlu.</p>
+                
+                <!-- Chat Bubble -->
+                <div class="mt-4 bg-navy-900/60 backdrop-blur-sm border border-gold-500/30 rounded-2xl rounded-bl-none p-3 max-w-sm relative">
+                  <div class="absolute -left-2 bottom-0 w-4 h-4 bg-navy-900/60 border-l border-b border-gold-500/30" style="clip-path: polygon(0 0, 100% 100%, 0 100%);"></div>
+                  <p class="text-xs text-slate-300 italic leading-relaxed" data-i18n="options.voiceCommand1">
+                    “Hey Siri, bugün kaç litre su tasarruf ettik?”
+                  </p>
+                  <p class="text-xs text-slate-300 italic leading-relaxed opacity-0 animate-[fade-in_0.6s_ease-out_forwards_0.6s]" data-i18n="options.voiceCommand2">
+                    “OK Google, bu ayki su faturası tahminimi göster.”
+                  </p>
+                  <p class="text-xs text-slate-300 italic leading-relaxed opacity-0 animate-[fade-in_0.6s_ease-out_forwards_1.2s]" data-i18n="options.voiceCommand3">
+                    “Alexa, banyoda sızıntı var mı kontrol et.”
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Ağ Şeması -->
+              <div class="relative flex items-center justify-center">
+                <!-- Merkezi Ev İkonu -->
+                <div class="w-16 h-16 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center relative z-10">
+                  <i class="fas fa-home text-2xl text-gold-400" aria-label="Akıllı ev entegrasyon merkezi ikonu"></i>
+                </div>
+                
+                <!-- SVG Bağlantı Çizgileri -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="100" y1="50" x2="30" y2="30" stroke="#d4af37" stroke-width="1" opacity="0.5" stroke-dasharray="3,3"/>
+                  <line x1="100" y1="50" x2="30" y2="70" stroke="#d4af37" stroke-width="1" opacity="0.5" stroke-dasharray="3,3"/>
+                  <line x1="100" y1="50" x2="170" y2="30" stroke="#d4af37" stroke-width="1" opacity="0.5" stroke-dasharray="3,3"/>
+                  <line x1="100" y1="50" x2="170" y2="70" stroke="#d4af37" stroke-width="1" opacity="0.5" stroke-dasharray="3,3"/>
+                </svg>
+                
+                <!-- Platform İkonları -->
+                <div class="absolute -top-4 -left-4 w-10 h-10 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center group-hover:animate-[icon-glow_2s_ease-in-out_infinite] transition">
+                  <i class="fab fa-apple text-lg text-gold-400/60 group-hover:text-gold-400 transition"></i>
+                </div>
+                <div class="absolute -bottom-4 -left-4 w-10 h-10 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center transition hover:drop-shadow-[0_0_8px_rgba(0,163,224,0.6)]">
+                  <i class="fab fa-amazon text-lg text-gold-400/60 hover:text-[#00A3E0]"></i>
+                </div>
+                <div class="absolute -top-4 -right-4 w-10 h-10 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center transition hover:drop-shadow-[0_0_8px_rgba(234,67,53,0.6)]">
+                  <i class="fab fa-google text-lg text-gold-400/60 hover:text-[#EA4335]"></i>
+                </div>
+                <div class="absolute -bottom-4 -right-4 w-10 h-10 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center group-hover:animate-[icon-glow_2s_ease-in-out_infinite_1.5s] transition">
+                  <i class="fas fa-mobile-alt text-lg text-gold-400/60 group-hover:text-gold-400 transition"></i>
+                </div>
+
+                <!-- Google Assistant Logo -->
+                <div class="absolute left-1/2 -translate-x-1/2 -top-8 w-12 h-12 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center transition hover:shadow-[0_0_10px_rgba(234,67,53,0.4)]">
+                  <div class="relative w-8 h-8">
+                    <span class="absolute left-3 top-0 w-3 h-3 rounded-full bg-gold-400/70 hover:bg-[#4285F4]"></span>
+                    <span class="absolute left-0 top-3 w-2.5 h-2.5 rounded-full bg-gold-400/70 hover:bg-[#EA4335]"></span>
+                    <span class="absolute left-3 top-[18px] w-2.5 h-2.5 rounded-full bg-gold-400/70 hover:bg-[#FBBC05]"></span>
+                    <span class="absolute left-6 top-3 w-2.5 h-2.5 rounded-full bg-gold-400/70 hover:bg-[#34A853]"></span>
+                  </div>
+                </div>
+
+                <!-- Amazon Alexa Logo -->
+                <div class="absolute left-1/2 -translate-x-1/2 -bottom-8 w-12 h-12 rounded-lg bg-navy-800/80 border border-gold-500/20 flex items-center justify-center transition hover:shadow-[0_0_10px_rgba(0,163,224,0.5)]">
+                  <div class="relative w-8 h-8 rounded-full border-2 border-gold-400/70 hover:border-[#00A3E0]">
+                    <span class="absolute inset-1 rounded-full border-2 border-gold-400/40 hover:border-[#00A3E0]"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <!-- AI Tahmin Grafiği: Teknolojik Altyapı sonrasına konumlandı (glassmorphism uyumlu) -->
+    <section id="ai-tahmin" class="py-24 relative bg-navy-900/40">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <div class="lg:col-span-1 self-center" data-aos="fade-right">
+            <div class="inline-block px-3 py-1 rounded-full border border-gold-500/30 bg-gold-500/5 text-gold-400 text-[11px] font-bold tracking-wider mb-3" data-i18n="aiForecast.badge">AI FORECAST</div>
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
+              <span data-i18n="aiForecast.title">Yapay Zeka</span> <span class="text-gold-400" data-i18n="aiForecast.titleHighlight">Su Tüketim</span> <span data-i18n="aiForecast.title2">Tahmini</span>
+            </h2>
+            <p class="text-slate-400 mt-4 text-sm leading-relaxed">
+              <span data-i18n="aiForecast.description">Aşağıdaki grafikte Gerçek Tüketim ile AI Tahmin çizgilerini yan yana takip ederek, gelecek dönem su planlamasını proaktif biçimde yapabilirsiniz.</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-slate-300 text-sm">
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold-400"></span> <span data-i18n="aiForecast.legend1">Altın: Gerçek Tüketim</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> <span data-i18n="aiForecast.legend2">Neon Mavi: AI Tahmin</span></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2" data-aos="fade-left">
+            <div class="glass-panel rounded-3xl p-6 border border-gold-500/30 shadow-gold">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-white font-bold text-lg flex items-center gap-2">
+                  <i class="fas fa-chart-line text-gold-400"></i> <span data-i18n="aiForecast.chartTitle">Yapay Zeka Su Tüketim Tahmin Grafiği</span>
+                </h3>
+                <span class="text-[11px] text-slate-400" data-i18n="aiForecast.chartSubtitle">Gerçek Tüketim vs AI Tahmin</span>
+              </div>
+              <div class="bg-navy-900/50 rounded-2xl p-4 border border-gold-500/20">
+                <div class="relative h-80 w-full">
+                  <canvas id="aiForecastChart" style="display: block; max-height: 320px;"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="pricing" class="py-24 relative bg-navy-900/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">
+            <span data-i18n="pricing.title">Şeffaf</span> <span class="text-gold-400" data-i18n="pricing.titleHighlight">Fiyatlandırma</span>
+          </h2>
+          <p class="text-slate-400 text-lg" data-i18n="pricing.subtitle">Her işletmeye uygun paket seçenekleri</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+          
+          <!-- Bireysel Paket -->
+          <div class="glass-panel rounded-2xl p-8 border border-gold-500/30 hover:border-gold-500 hover:shadow-gold-glow transition-all hover:scale-105 group" data-aos="fade-up" data-aos-delay="0">
+            <h3 class="text-2xl font-bold text-white mb-2"><span data-i18n="pricing.individualTitle">Bireysel</span> <span class="text-slate-400 text-base font-normal"><span data-i18n="pricing.individualSubtitle">(Evim Güvende)</span></span></h3>
+            <p class="text-slate-400 text-sm mb-6" data-i18n="pricing.individualDesc">Temel sızıntı tespiti ve mobil bildirim.</p>
+            
+            <div class="mb-8">
+              <span class="text-5xl font-bold text-gold-400" data-i18n="pricing.individualPrice" data-price>1.499,99 TL</span>
+            </div>
+
+            <ul class="space-y-3 mb-8 text-slate-300 text-sm">
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400" aria-hidden="true"></i> <span data-i18n="pricing.individualFeature1">Temel sızıntı tespiti</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400" aria-hidden="true"></i> <span data-i18n="pricing.individualFeature2">Mobil bildirim</span>
+              </li>
+            </ul>
+
+            <a href="bireysel.html" target="_blank" class="w-full bg-gold-500 text-navy-950 px-6 py-3 rounded-lg font-bold hover:bg-gold-400 transition-all hover:scale-105 flex items-center justify-center gap-2 group-hover:shadow-gold-glow glow-cta">
+              <span data-i18n="pricing.individualCta">Detaylı Bilgi</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Profesyonel Paket (Öne Çıkan) -->
+          <div class="glass-panel rounded-2xl p-8 border-2 border-gold-500 hover:border-gold-400 hover:shadow-gold-glow transition-all group relative md:scale-105 shadow-lg shadow-gold-500/20" data-aos="fade-up" data-aos-delay="100">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 px-4 py-1 rounded-full text-sm font-bold" data-i18n="pricing.professionalBadge">
+              En Popüler
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-2"><span data-i18n="pricing.professionalTitle">Profesyonel</span> <span class="text-slate-400 text-base font-normal"><span data-i18n="pricing.professionalSubtitle">(Akıllı Tasarruf)</span></span></h3>
+            <p class="text-slate-400 text-sm mb-6" data-i18n="pricing.professionalDesc">Yapay zeka destekli tasarruf paketi</p>
+            
+            <div class="mb-8">
+              <span class="text-5xl font-bold text-gold-400" data-i18n="pricing.professionalPrice" data-price>59,99 TL</span>
+              <span class="text-slate-400 text-sm" data-i18n="pricing.professionalPeriod">/Ay</span>
+              <span class="block text-[12px] text-slate-500 mt-1" data-i18n="pricing.professionalNote">+ Cihaz Bedeli</span>
+            </div>
+
+            <ul class="space-y-3 mb-8 text-slate-300 text-sm">
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.professionalFeature1">Yapay zeka destekli anomali tespiti</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.professionalFeature2">Fatura tahmini</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.professionalFeature3">%30 tasarruf rehberliği</span>
+              </li>
+            </ul>
+
+            <a href="profesyonel.html" target="_blank" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 px-6 py-3 rounded-lg font-bold hover:shadow-gold-glow transition-all hover:scale-105 flex items-center justify-center gap-2 glow-cta">
+              <span data-i18n="pricing.professionalCta">Detaylı Bilgi</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Kurumsal Paket -->
+          <div class="glass-panel rounded-2xl p-8 border border-gold-500/30 hover:border-gold-500 hover:shadow-gold-glow transition-all group" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="text-2xl font-bold text-white mb-2"><span data-i18n="pricing.enterpriseTitle">Kurumsal</span> <span class="text-slate-400 text-base font-normal"><span data-i18n="pricing.enterpriseSubtitle">(Tam Yönetim)</span></span></h3>
+            <p class="text-slate-400 text-sm mb-6" data-i18n="pricing.enterpriseDesc">Büyük ölçekli yönetim ve entegrasyon</p>
+            
+            <div class="mb-8">
+              <span class="text-5xl font-bold text-gold-400" data-i18n="pricing.enterprisePrice">Teklif Alın</span>
+            </div>
+
+            <ul class="space-y-3 mb-8 text-slate-300 text-sm">
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.enterpriseFeature1">LoRaWAN altyapısı</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.enterpriseFeature2">Merkezi yönetim sistemi</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-gold-400"></i> <span data-i18n="pricing.enterpriseFeature3">%32.2 su kaybı önleme odaklı stratejik raporlama</span>
+              </li>
+            </ul>
+
+            <a href="kurumsal.html" target="_blank" class="w-full bg-gold-500 text-navy-950 px-6 py-3 rounded-lg font-bold hover:bg-gold-400 transition-all hover:scale-105 flex items-center justify-center gap-2 group-hover:shadow-gold-glow glow-cta">
+              <span data-i18n="pricing.enterpriseCta">Teklif Alın</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- ROI Bilgilendirme Kutusu -->
+        <div class="mt-10" data-aos="fade-up">
+          <div class="glass-panel rounded-2xl p-6 md:p-7 border border-gold-500/40 shadow-gold text-center">
+            <div class="flex items-center justify-center gap-3 mb-2">
+              <i class="fas fa-chart-line text-gold-400 text-xl" aria-label="Yatırım getirisi analiz ikonu"></i>
+              <span class="uppercase tracking-wider text-[11px] text-gold-300 font-bold" data-i18n="pricing.roiTitle">ROI</span>
+            </div>
+            <p class="gold-text font-serif text-2xl md:text-3xl font-bold leading-snug" data-i18n="pricing.roiText">
+              HYDRA sistemi, su tasarrufu ile ortalama 18 ayda kendini amorti eder
+            </p>
+            <p class="text-slate-400 text-xs mt-3" data-i18n="pricing.roiSubtext">
+              Akademik rapor bulguları doğrultusunda ortalama geri dönüş süresi
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <!-- Demo Talep Formu Bölümü -->
+    <section id="demo-request" class="py-24 relative bg-gradient-to-b from-navy-900/30 to-navy-900/60">
+      <div class="max-w-6xl mx-auto px-6 relative">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-4">
+            <span data-i18n="demo.sectionTitle">Hydra'yı Keşfet</span>
+          </h2>
+          <p class="text-slate-400 text-lg max-w-2xl mx-auto" data-i18n="demo.sectionSubtitle">
+            Belediyeleriniz, site yönetiminiz ve işletmeniz için özel bir demo randevusu ayarlayın. Hydra ekibimiz sizinle çalışarak su tasarrufu stratejinizi optimize edecektir.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Form Bölümü -->
+          <div class="lg:col-span-2" data-aos="fade-right">
+            <div class="glass-panel rounded-3xl p-8 border border-gold-500/30 shadow-gold">
+              <h3 class="text-2xl font-serif font-bold text-white mb-8 flex items-center gap-2">
+                <i class="fas fa-calendar-check text-gold-400"></i>
+                <span data-i18n="demo.formTitle">Demo Randevusu İsteyin</span>
+              </h3>
+
+              <form id="demo-form" class="space-y-5">
+                <!-- Ad Soyad -->
+                <div>
+                  <label class="block text-sm font-semibold text-slate-300 mb-2" data-i18n="demo.labelName">Ad Soyad</label>
+                  <input 
+                    type="text"
+                    name="name"
+                    placeholder="Örneğin: Ahmet Yılmaz"
+                    data-i18n-placeholder="demo.placeholderName"
+                    required
+                    class="w-full bg-navy-900 border border-gold-500/30 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition"
+                  />
+                </div>
+
+                <!-- Kurum Adı -->
+                <div>
+                  <label class="block text-sm font-semibold text-slate-300 mb-2" data-i18n="demo.labelInstitution">Kurum Adı</label>
+                  <select 
+                    name="institution"
+                    required
+                    class="w-full bg-navy-900 border border-gold-500/30 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition"
+                  >
+                    <option value="">-- Seçiniz --</option>
+                    <option value="municipality" data-i18n="demo.optionMunicipality">Belediye</option>
+                    <option value="residential" data-i18n="demo.optionResidential">Site Yönetimi</option>
+                    <option value="company" data-i18n="demo.optionCompany">Şirket</option>
+                    <option value="other" data-i18n="demo.optionOther">Diğer</option>
+                  </select>
+                </div>
+
+                <!-- E-posta -->
+                <div>
+                  <label class="block text-sm font-semibold text-slate-300 mb-2" data-i18n="demo.labelEmail">E-posta Adresi</label>
+                  <input 
+                    type="email"
+                    name="email"
+                    placeholder="ornek@kurum.com"
+                    data-i18n-placeholder="demo.placeholderEmail"
+                    required
+                    class="w-full bg-navy-900 border border-gold-500/30 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition"
+                  />
+                </div>
+
+                <!-- Mesaj -->
+                <div>
+                  <label class="block text-sm font-semibold text-slate-300 mb-2" data-i18n="demo.labelMessage">Mesajınız (İsteğe Bağlı)</label>
+                  <textarea 
+                    name="message"
+                    placeholder="Su yönetimi sürecinizdeki zorlukları anlatın..."
+                    data-i18n-placeholder="demo.placeholderMessage"
+                    rows="4"
+                    class="w-full bg-navy-900 border border-gold-500/30 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold py-3 rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all transform hover:scale-105 flex items-center justify-center gap-2 glow-btn mt-6"
+                >
+                  <i class="fas fa-check-circle"></i>
+                  <span data-i18n="demo.buttonSubmit">Demo Randevusu Oluştur</span>
+                </button>
+
+                <p class="text-xs text-slate-500 text-center mt-3" data-i18n="demo.privacyNote">
+                  Bilgileriniz güvenli şekilde saklı tutulur. Spam göndermeyiz.
+                </p>
+              </form>
+
+              <!-- Bildirim Container -->
+              <div id="demo-notification" class="hidden mt-4 p-4 rounded-lg border transition-all duration-500 transform"></div>
+            </div>
+          </div>
+
+          <!-- Güven Kartları Bölümü -->
+          <div class="lg:col-span-1 space-y-5" data-aos="fade-left">
+            <!-- Kart 1: ROI -->
+            <div class="glass-panel rounded-2xl p-6 border border-gold-500/20 text-center">
+              <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gold-500/15 mx-auto mb-4">
+                <i class="fas fa-hourglass-end text-gold-400 text-xl"></i>
+              </div>
+              <p class="text-sm text-slate-400 mb-2" data-i18n="demo.trustLabel1">Amortisman Süresi</p>
+              <p class="text-3xl font-bold text-gold-300 font-mono">18</p>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="demo.trustDesc1">Ayda kendini amorti eder</p>
+            </div>
+
+            <!-- Kart 2: Güvenilirlik -->
+            <div class="glass-panel rounded-2xl p-6 border border-gold-500/20 text-center">
+              <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gold-500/15 mx-auto mb-4">
+                <i class="fas fa-shield-alt text-gold-400 text-xl"></i>
+              </div>
+              <p class="text-sm text-slate-400 mb-2" data-i18n="demo.trustLabel2">Sistem Güvenilirliği</p>
+              <p class="text-3xl font-bold text-gold-300 font-mono">%99.9</p>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="demo.trustDesc2">Kesintisiz çalışma</p>
+            </div>
+
+            <!-- Kart 3: Sızıntı Tespiti -->
+            <div class="glass-panel rounded-2xl p-6 border border-gold-500/20 text-center">
+              <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gold-500/15 mx-auto mb-4">
+                <i class="fas fa-bolt text-gold-400 text-xl"></i>
+              </div>
+              <p class="text-sm text-slate-400 mb-2" data-i18n="demo.trustLabel3">Tespit Hızı</p>
+              <p class="text-3xl font-bold text-gold-300 font-mono">&lt;1</p>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="demo.trustDesc3">Saniye içinde algılama</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" aria-hidden="true"></div>
+
+    <section id="testimonials" class="py-24 relative" style="background-color: #0f1929;">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">
+            <span data-i18n="testimonials.title1">Referanslarımız</span> <span class="text-gold-400" data-i18n="testimonials.title2">ve Sosyal</span> <span data-i18n="testimonials.title3">Kanıt</span>
+          </h2>
+          <p class="text-slate-400 text-lg" data-i18n="testimonials.subtitle">Gerçek müşterilerden gerçek sonuçlar</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Kart 1: Belediye Başkanı -->
+          <div class="glass-panel rounded-2xl p-8 border border-gold-500/30 hover:border-gold-500 transition" data-aos="fade-up" data-aos-delay="0">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-gold-400 text-5xl">"</span>
+              <div class="flex gap-1">
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+              </div>
+            </div>
+            
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm italic">
+              <span data-i18n="testimonials.testimonial1Quote">"Şebeke kayıplarını kontrol altına aldık. Hydra'nın yapay zeka sistemi sayesinde hizmet dış suyumuzda %35'lik bir azalma yaşadık. Bu da milyonlarca liranın tasarrufu demek."</span>
+            </p>
+            
+            <div class="border-t border-gold-500/20 pt-6 flex items-center gap-4">
+              <img src="B1.png" alt="İbrahim Çetin" class="w-16 h-16 rounded-full border-2 border-gold-400 object-cover shadow-sm" />
+              <div>
+                <p class="text-white font-bold" data-i18n="testimonials.testimonial1Name">İbrahim Çetin</p>
+                <p class="text-gold-400 text-sm" data-i18n="testimonials.testimonial1Title">Belediye Başkanı, İzmir</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kart 2: Site Yöneticisi -->
+          <div class="glass-panel rounded-2xl p-8 border border-gold-500/30 hover:border-gold-500 transition" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-gold-400 text-5xl">"</span>
+              <div class="flex gap-1">
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+              </div>
+            </div>
+            
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm italic">
+              <span data-i18n="testimonials.testimonial2Quote">"Giderlerimizi %25 düşürdük. Hydra sistemi kurulmadan önce her ay sızıntılardan mütevellit 500-600 liralık ek ödeme yapıyorduk. Şimdi tamamen kontrol altında."</span>
+            </p>
+            
+            <div class="border-t border-gold-500/20 pt-6 flex items-center gap-4">
+              <img src="S1.png" alt="Fatih Doğan" class="w-16 h-16 rounded-full border-2 border-gold-400 object-cover shadow-sm" />
+              <div>
+                <p class="text-white font-bold" data-i18n="testimonials.testimonial2Name">Fatih Doğan</p>
+                <p class="text-gold-400 text-sm" data-i18n="testimonials.testimonial2Title">Sitesi Yönetim Kurulu Başkanı</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kart 3: Fabrika Sahibi -->
+          <div class="glass-panel rounded-2xl p-8 border border-gold-500/30 hover:border-gold-500 transition" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-gold-400 text-5xl">"</span>
+              <div class="flex gap-1">
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+                <i class="fas fa-star text-gold-400"></i>
+              </div>
+            </div>
+            
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm italic">
+              <span data-i18n="testimonials.testimonial3Quote">"Endüstriyel su yönetiminde Hydra bize rekabetçi avantaj sağladı. Üretim sürecinde %28 su tasarrufu yaparak maliyetleri düşürdük ve sustainability hedeflerimize ulaştık."</span>
+            </p>
+            
+            <div class="border-t border-gold-500/20 pt-6 flex items-center gap-4">
+              <img src="F1.png" alt="Serkan Yılmaz" class="w-16 h-16 rounded-full border-2 border-gold-400 object-cover shadow-sm" />
+              <div>
+                <p class="text-white font-bold" data-i18n="testimonials.testimonial3Name">Serkan Yılmaz</p>
+                <p class="text-gold-400 text-sm" data-i18n="testimonials.testimonial3Title">Genel Müdür, Tekstil Fabrikası</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-navy-950 pt-20 pb-12 border-t border-gold-500">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 justify-start md:pl-32">
+          
+          <!-- Sütun 1: Vizyon -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <img src="Resim1.png" alt="Hydra Logo" class="h-12 w-auto">
+              <span class="font-serif text-2xl font-bold text-white" data-i18n="nav.brand">HYDRA</span>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 italic font-semibold" data-i18n="footer.vision">
+              "Suyu veriye, veriyi geleceğe dönüştürüyoruz"
+            </p>
+            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="footer.visionDesc">
+              Yapay zeka ve IoT teknolojisiyle su yönetiminde devrim yaratarak, her damlanın değerini korumakta ve sürdürülebilir geleceği inşa etmekteyiz.
+            </p>
+            <div class="flex gap-3">
+              <a href="https://www.linkedin.com/in/hydra-hydra-20b6203a2" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500/20 hover:border-gold-500 transition">
+                <i class="fab fa-linkedin-in text-sm"></i>
+              </a>
+              <a href="https://x.com/HYDRAIOT" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500/20 hover:border-gold-500 transition">
+                <span class="font-bold text-lg">𝕏</span>
+              </a>
+              <a href="https://www.instagram.com/hydra_iot/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500/20 hover:border-gold-500 transition">
+                <i class="fab fa-instagram text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sütun 2: Hızlı Linkler (Site Haritası) -->
+          <div class="md:border-l border-gold-500/30 md:pl-12">
+            <h4 class="text-white font-bold text-lg mb-8 flex items-center gap-2">
+              <span class="w-1 h-6 bg-gradient-to-b from-gold-500 to-gold-400 rounded-full"></span>
+              <span data-i18n="footer.quickLinks">Hızlı Linkler</span>
+            </h4>
+            <ul class="space-y-4 text-slate-400">
+              <li>
+                <a href="#neden-hydra" class="hover:text-gold-400 transition flex items-center gap-2 group">
+                  <i class="fas fa-chevron-right text-gold-500 text-xs group-hover:translate-x-1 transition"></i> 
+                  <span data-i18n="footer.whyHydra">Neden HYDRA?</span>
+                </a>
+              </li>
+              <li>
+                <a href="#options" class="hover:text-gold-400 transition flex items-center gap-2 group">
+                  <i class="fas fa-chevron-right text-gold-500 text-xs group-hover:translate-x-1 transition"></i> 
+                  <span data-i18n="footer.features">Özellikler</span>
+                </a>
+              </li>
+              <li>
+                <a href="#neden-hydra" class="hover:text-gold-400 transition flex items-center gap-2 group">
+                  <i class="fas fa-chevron-right text-gold-500 text-xs group-hover:translate-x-1 transition"></i> 
+                  <span data-i18n="footer.calculator">Hesaplayıcı</span>
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" class="hover:text-gold-400 transition flex items-center gap-2 group">
+                  <i class="fas fa-chevron-right text-gold-500 text-xs group-hover:translate-x-1 transition"></i> 
+                  <span data-i18n="footer.pricing">Fiyatlandırma</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sütun 3: Kurumsal -->
+          <div class="md:border-l border-gold-500/30 md:pl-12">
+            <h4 class="text-white font-bold text-lg mb-8 flex items-center gap-2">
+              <span class="w-1 h-6 bg-gradient-to-b from-gold-500 to-gold-400 rounded-full"></span>
+              <span data-i18n="footer.corporate">Kurumsal</span>
+            </h4>
+            <ul class="space-y-4 text-slate-400">
+              <li class="flex items-center gap-3">
+                <i class="fas fa-handshake text-gold-400 text-sm"></i>
+                <a href="#" class="hover:text-gold-400 transition cursor-pointer" data-i18n="footer.partnership">İş Ortaklığı</a>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-newspaper text-gold-400 text-sm"></i>
+                <a href="#" class="hover:text-gold-400 transition cursor-pointer" data-i18n="footer.press">Basın</a>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-envelope text-gold-400 text-sm"></i>
+                <a href="mailto:infohydraiot@gmail.com" class="hover:text-gold-400 transition cursor-pointer">infohydraiot@gmail.com</a>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-phone text-gold-400 text-sm"></i>
+                <a href="tel:+902121234567" class="hover:text-gold-400 transition cursor-pointer" data-i18n="footer.phone">+90 (212) 123-4567</a>
+              </li>
+            </ul>
+          </div>
+
+
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gold-500/30 pt-8 mb-8"></div>
+
+        <!-- Alt Bölüm: Telif Hakkı ve Politikalar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+          <div>
+            <p class="text-slate-500 text-xs" data-i18n="footer.copyright">
+              &copy; 2025 Hydra Project. Tüm hakları saklıdır.
+            </p>
+          </div>
+          
+          <div class="flex justify-center gap-6 md:gap-8 text-xs">
+            <a href="#" class="text-slate-400 hover:text-gold-400 transition" data-i18n="footer.privacy" onclick="event.preventDefault(); openPrivacyPolicy();">Gizlilik Politikası</a>
+            <span class="text-slate-600">•</span>
+            <a href="#" class="text-slate-400 hover:text-gold-400 transition" data-i18n="footer.terms" onclick="event.preventDefault(); openTermsOfUse();">Kullanım Şartları</a>
+            <span class="text-slate-600">•</span>
+            <a href="mailto:infohydraiot@gmail.com" class="text-slate-400 hover:text-gold-400 transition">infohydraiot@gmail.com</a>
+          </div>
+          
+          <div class="text-slate-500 text-xs">
+            <p><span data-i18n="footer.tech">Teknoloji:</span> <span class="text-gold-400 font-semibold" data-i18n="footer.techCompany">Hydra Innovation Labs</span></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+      <div id="modalContainer" class="modal-container">
+        <div class="modal-header">
+          <h3 id="modalTitle" class="modal-title">Detaylı Bilgi</h3>
+          <button id="modalClose" class="modal-close" aria-label="Kapat">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="modalLoader" class="flex items-center gap-3 text-sm">
+            <i id="modalSpinner" class="fas fa-circle-notch animate-spin"></i>
+            <span class="text-slate-300">İçerik yükleniyor…</span>
+          </div>
+          <div id="modalContent" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        // Comprehensive Translations Object (TR/EN) with Currency Conversion
+        const translations = {
+          tr: {
+            // Currency
+            currency: {
+              symbol: '₺',
+              code: 'TL',
+              exchangeRate: 1
+            },
+            
+            // Navigation
+            nav: {
+              brand: 'HYDRA',
+              home: 'Ana Sayfa',
+              liveData: 'Canlı Veri',
+              solutions: 'Çözümler',
+              howItWorks: 'Nasıl Çalışır?',
+              modules: 'Modüller',
+              whyHydra: 'Neden HYDRA?',
+              pricing: 'Fiyatlandırma',
+              demoRequest: 'Demo İste',
+              login: 'Sisteme Giriş',
+              systemStatus: 'Sistem Aktif: 2M+ Veri/Gün',
+              systemReliability: '✓ %99.9 Güvenilirlik',
+              systemTooltip: 'Kesintisiz izleme aktif'
+            },
+            
+            // Hero Section
+            hero: {
+              badge: 'YENİ NESİL IOT TEKNOLOJİSİ',
+              title1: 'Suyun Değerini',
+              title2: 'Altın Gibi',
+              title3: 'Koru.',
+              subtitle: 'Hydra, yapay zeka destekli sensörleriyle su sızıntılarını milisaniyeler içinde tespit eder.',
+              ctaExplore: 'Demo Talep Et',
+              ctaVideo: 'Tanıtım Videosu'
+            },
+            
+            // Why Hydra Section
+            whyHydra: {
+              title: 'Neden',
+              titleHighlight: 'HYDRA?',
+              quote: '"Türkiye su zengini bir ülke değildir."',
+              quoteDescription: 'Ortalama su kaynağımız dünya ortalamasının altında olup, iklim değişikliği ile birlikte bu kaynaklar hızla azalmaktadır. Her damla önem taşırken, Hydra\'nın akıllı teknolojisi suyunuzu korur ve tasarruf ettirir.',
+              feature1Title: 'Gerçek Zamanlı İzleme',
+              feature1Desc: 'Sızıntıları saniye içinde tespit edin',
+              feature2Title: 'Yapay Zeka Analizi',
+              feature2Desc: 'Tasarruf fırsatlarını otomatik olarak bulun',
+              feature3Title: 'Çevre Dostu Çözüm',
+              feature3Desc: 'Geleceğe karşı sorumlu su yönetimi'
+            },
+            
+            // Calculator Section
+            calculator: {
+              title: 'Tasarruf Hesaplayıcı',
+              subtitle: 'Aylık su faturanız ile yıllık kazancınızı hesaplayın',
+              inputLabel: 'Aylık Su Faturası (₺)',
+              inputPlaceholder: 'Örn: 250',
+              buttonCalculate: 'Hesapla',
+              resultsTitle: 'Hesaplama Sonuçları',
+              monthlyBill: 'Aylık Faturanız',
+              monthlySavings: 'Aylık Tasarruf (%30)',
+              yearlySavings: 'Yıllık Tasarruf',
+              fiveYearSavings: '5 Yıllık Tasarruf',
+              waterSavings: 'Yılda {amount} milyon litre su tasarrufu!',
+                            waterSavingsPrefix: 'Yılda',
+                            waterSavingsSuffix: 'milyon litre su tasarrufu!',
+              initialMessage: 'Aylık fatura miktarını girin ve hesaplayın',
+              savingsPromo: 'ile yıllık',
+              savingsPromo2: 'kazanın!'
+            },
+            
+            // Dashboard Section
+            dashboard: {
+              sectionTitle: 'Canlı Sistem',
+              sectionHighlight: 'Verileri',
+              statusOnline: 'Sistem Online',
+              pressureTitle: 'Şebeke Basıncı',
+              pressureUnit: 'Bar',
+              flowTitle: 'Su Akış Hızı',
+              flowUnit: 'L/dk',
+              securityTitle: 'Hydra Güvenlik Kalkanı',
+              securityDesc: 'AES-256 Şifreleme Aktif. Tehdit bulunamadı.'
+            },
+            
+            // Options/Modules Section
+            options: {
+              sectionTitle: 'Sınırsız',
+              sectionHighlight: 'Kontrol',
+              sectionSuffix: 'Seçenekleri',
+              sectionSubtitle: 'Hydra ekosistemi ihtiyacınız olan tüm modülleri tek ekranda sunar.',
+              statusLabel: 'Durum:',
+              statusAnalyzing: 'Analiz ediliyor',
+              statusRealtime: 'Gerçek zamanlı',
+              mainCardTitle: 'AI Analitik Merkezi',
+              mainCardSubtitle: 'Smart Water Analytics',
+              trendTitle: 'Su Tüketim Trendi',
+              trendRange: '7 Günlük',
+              savingsGoal: 'Tasarruf Hedefi',
+              savingsGoalValue: '30%',
+              aiAnalysisActive: 'Gerçek zamanlı AI analizi aktif',
+              leakShieldTitle: 'Sızıntı Kalkanı',
+              leakDetection: 'Sızıntı tespiti yapılıyor...',
+              leakStatus: 'Durum:',
+              leakSafe: 'Güvenli',
+              remoteAccessTitle: 'Uzaktan Erişim',
+              connectedDevicesLabel: 'Bağlı Cihazlar',
+              connectedDevicesValue: '500+',
+              dataSync: 'Veri Senkronizasyonu Aktif',
+              integrationTitle: 'Entegrasyon Modülü',
+              integrationDesc: 'Google Home, Alexa ve Apple HomeKit ile uyumlu.',
+              voiceCommand1: '"Hey Siri, bugün kaç litre su tasarruf ettik?"',
+              voiceCommand2: '"OK Google, bu ayki su faturası tahminimi göster."',
+              voiceCommand3: '"Alexa, banyoda sızıntı var mı kontrol et."'
+            },
+            
+            // How It Works Section
+            howItWorks: {
+              sectionTitle: 'Nasıl Çalışır?',
+              sectionSubtitle: 'Retrofit IoT mimarisi, sahadan buluta kesintisiz veri akışı ve AI destekli karar süreçleriyle su kayıplarını milisaniyelerde yakalar.',
+              step1Title: 'Retrofit Kurulum',
+              step1Desc: '15 dakikada kolay montaj, mevcut şebekeye dokunmadan devreye alma.',
+              step2Title: 'Hücresel/LoRaWAN Veri İletimi',
+              step2Desc: 'Sensör verisi hücresel veya LoRaWAN üzerinden güvenli şekilde buluta akar, paket kaybı olmadan.',
+              step3Title: 'AI Karar Destek Sistemi',
+              step3Desc: 'Yapay zeka, sızıntıları milisaniyeler içinde tespit eder; alarmlar ve aksiyon önerileri üretir.',
+              installTime: '15 dakikada montaj',
+              batteryLife: '10+ yıl pil ömrü',
+              detectionSpeed: 'ms içinde tespit'
+            },
+            
+            // Pricing Section
+            pricing: {
+              title: 'Şeffaf',
+              titleHighlight: 'Fiyatlandırma',
+              subtitle: 'Her işletmeye uygun paket seçenekleri',
+              
+              individualTitle: 'Bireysel',
+              individualSubtitle: '(Evim Güvende)',
+              individualDesc: 'Temel sızıntı tespiti ve mobil bildirim.',
+              individualPrice: '1.499,99',
+              individualFeature1: 'Temel sızıntı tespiti',
+              individualFeature2: 'Mobil bildirim',
+              individualCta: 'Detaylı Bilgi',
+              
+              professionalTitle: 'Profesyonel',
+              professionalSubtitle: '(Akıllı Tasarruf)',
+              professionalDesc: 'AI-powered tasarruf paketi',
+              professionalPrice: '59,99',
+              professionalPeriod: '/Ay',
+              professionalNote: '+ Cihaz Bedeli',
+              professionalBadge: 'En Popüler',
+              professionalFeature1: 'AI-powered anomali tespiti',
+              professionalFeature2: 'Fatura tahmini',
+              professionalFeature3: '%30 tasarruf rehberliği',
+              professionalCta: 'Detaylı Bilgi',
+              
+              enterpriseTitle: 'Kurumsal',
+              enterpriseSubtitle: '(Tam Yönetim)',
+              enterpriseDesc: 'Büyük ölçekli yönetim ve entegrasyon',
+              enterprisePrice: 'Teklif Alın',
+              enterpriseFeature1: 'LoRaWAN altyapısı',
+              enterpriseFeature2: 'Merkezi yönetim sistemi',
+              enterpriseFeature3: '%32.2 su kaybı önleme odaklı ESG raporlama',
+              enterpriseCta: 'Teklif Alın',
+              
+              roiTitle: 'ROI',
+              roiText: 'HYDRA sistemi, su tasarrufu ile ortalama 18 ayda kendini amorti eder',
+              roiSubtext: 'Akademik rapor bulguları doğrultusunda ortalama geri dönüş süresi'
+            },
+            
+            // AI Forecast Section
+            aiForecast: {
+              badge: 'AI FORECAST',
+              title: 'Yapay Zeka',
+              titleHighlight: 'Su Tüketim',
+              title2: 'Tahmini',
+              description: 'Aşağıdaki grafikte Gerçek Tüketim ile AI Tahmin çizgilerini yan yana takip ederek, gelecek dönem su planlamasını proaktif biçimde yapabilirsiniz.',
+              legend1: 'Altın: Gerçek Tüketim',
+              legend2: 'Neon Mavi: AI Tahmin',
+              chartTitle: 'Yapay Zeka Su Tüketim Tahmin Grafiği',
+              chartSubtitle: 'Gerçek Tüketim vs AI Tahmin',
+              realConsumption: 'Gerçek Tüketim',
+              aiPrediction: 'AI Tahmin'
+            },
+            
+            // Testimonials Section
+            testimonials: {
+              title1: 'Referanslarımız',
+              title2: 've Sosyal',
+              title3: 'Kanıt',
+              subtitle: 'Gerçek müşterilerden gerçek sonuçlar',
+              
+              testimonial1Quote: '"Şebeke kayıplarını kontrol altına aldık. Hydra\'nın yapay zeka sistemi sayesinde hizmet dış suyumuzda %35\'lik bir azalma yaşadık. Bu da milyonlarca liranın tasarrufu demek."',
+              testimonial1Name: 'İbrahim Çetin',
+              testimonial1Title: 'Belediye Başkanı, İzmir',
+              
+              testimonial2Quote: '"Giderlerimizi %25 düşürdük. Hydra sistemi kurulmadan önce her ay sızıntılardan mütevellit 500-600 liralık ek ödeme yapıyorduk. Şimdi tamamen kontrol altında."',
+              testimonial2Name: 'Fatih Doğan',
+              testimonial2Title: 'Sitesi Yönetim Kurulu Başkanı',
+              
+              testimonial3Quote: '"Endüstriyel su yönetiminde Hydra bize rekabetçi avantaj sağladı. Üretim sürecinde %28 su tasarrufu yaparak maliyetleri düşürdük ve sustainability hedeflerimize ulaştık."',
+              testimonial3Name: 'Serkan Yılmaz',
+              testimonial3Title: 'Genel Müdür, Tekstil Fabrikası'
+            },
+            
+            // Demo Request Section
+            demo: {
+              sectionTitle: 'Hydra\'yı Keşfet',
+              sectionSubtitle: 'Belediyeleriniz, site yönetiminiz ve işletmeniz için özel bir demo randevusu ayarlayın. Hydra ekibimiz sizinle çalışarak su tasarrufu stratejinizi optimize edecektir.',
+              formTitle: 'Demo Randevusu İsteyin',
+              labelName: 'Ad Soyad',
+              placeholderName: 'Örneğin: Ahmet Yılmaz',
+              labelInstitution: 'Kurum Adı',
+              optionMunicipality: 'Belediye',
+              optionResidential: 'Site Yönetimi',
+              optionCompany: 'Şirket',
+              optionOther: 'Diğer',
+              labelEmail: 'E-posta Adresi',
+              placeholderEmail: 'ornek@kurum.com',
+              labelMessage: 'Mesajınız (İsteğe Bağlı)',
+              placeholderMessage: 'Su yönetimi sürecinizdeki zorlukları anlatın...',
+              buttonSubmit: 'Demo Randevusu Oluştur',
+              privacyNote: 'Bilgileriniz güvenli şekilde saklı tutulur. Spam göndermeyiz.',
+              trustLabel1: 'Amortisman Süresi',
+              trustDesc1: 'Ayda kendini amorti eder',
+              trustLabel2: 'Sistem Güvenilirliği',
+              trustDesc2: 'Kesintisiz çalışma',
+              trustLabel3: 'Tespit Hızı',
+              trustDesc3: 'Saniye içinde algılama'
+            },
+            
+            // Footer
+            footer: {
+              vision: '"Suyu veriye, veriyi geleceğe dönüştürüyoruz"',
+              visionDesc: 'Yapay zeka ve IoT teknolojisiyle su yönetiminde devrim yaratarak, her damlanın değerini korumakta ve sürdürülebilir geleceği inşa etmekteyiz.',
+              quickLinks: 'Hızlı Linkler',
+              whyHydra: 'Neden HYDRA?',
+              features: 'Özellikler',
+              calculator: 'Hesaplayıcı',
+              pricing: 'Fiyatlandırma',
+              corporate: 'Kurumsal',
+              partnership: 'İş Ortaklığı',
+              press: 'Basın',
+              contact: 'İletişim',
+              phone: '+90 (212) 123-4567',
+              newsletter: 'Gelecekten Haberdar Olun',
+              newsletterDesc: 'Su tasarrufu ipuçları, teknoloji haberleri ve özel teklifler için kaydolun.',
+              emailPlaceholder: 'E-posta adresiniz',
+              subscribe: 'Abone Olun',
+              dataSecure: '🔒 Verileriniz güvenlide',
+              copyright: '© 2025 Hydra Project. Tüm hakları saklıdır.',
+              privacy: 'Gizlilik Politikası',
+              terms: 'Kullanım Şartları',
+              tech: 'Teknoloji:',
+              techCompany: 'Hydra Innovation Labs'
+            },
+            
+            // Modal
+            modal: {
+              detailsTitle: 'Detaylı Bilgi',
+              loading: 'İçerik yükleniyor…',
+              error: 'İçerik yüklenemedi. Lütfen daha sonra tekrar deneyin.',
+              close: 'Kapat'
+            },
+            
+            // Misc
+            misc: {
+              monthsShort: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+              monthsFull: ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']
+            }
+          },
+          
+          en: {
+            // Currency
+            currency: {
+              symbol: '$',
+              code: 'USD',
+              exchangeRate: 34  // 1 USD = 34 TL
+            },
+            
+            // Navigation
+            nav: {
+              brand: 'HYDRA',
+              home: 'Home',
+              liveData: 'Live Data',
+              solutions: 'Solutions',
+              howItWorks: 'How it Works',
+              modules: 'Modules',
+              whyHydra: 'Why HYDRA?',
+              pricing: 'Pricing',
+              demoRequest: 'Request Demo',
+              login: 'Sign In',
+              systemStatus: 'System Active: 2M+ Data/Day',
+              systemReliability: '✓ 99.9% Reliability',
+              systemTooltip: 'Continuous monitoring active'
+            },
+            
+            // Hero Section
+            hero: {
+              badge: 'NEXT-GEN IOT TECHNOLOGY',
+              title1: 'Preserve Water\'s Value',
+              title2: 'Like',
+              title3: 'Gold.',
+              subtitle: 'Hydra detects water leaks in milliseconds with AI-powered sensors.',
+              ctaExplore: 'Request Demo',
+              ctaVideo: 'Watch Demo'
+            },
+            
+            // Why Hydra Section
+            whyHydra: {
+              title: 'Why',
+              titleHighlight: 'HYDRA?',
+              quote: '"Turkey is not a water-rich country."',
+              quoteDescription: 'Our average water resources are below the world average, and these resources are rapidly decreasing with climate change. While every drop matters, Hydra\'s smart technology protects and saves your water.',
+              feature1Title: 'Real-Time Monitoring',
+              feature1Desc: 'Detect leaks within seconds',
+              feature2Title: 'AI Analysis',
+              feature2Desc: 'Automatically discover saving opportunities',
+              feature3Title: 'Eco-Friendly Solution',
+              feature3Desc: 'Responsible water management for the future'
+            },
+            
+            // Calculator Section
+            calculator: {
+              title: 'Savings Calculator',
+              subtitle: 'Calculate your annual savings with your monthly water bill',
+              inputLabel: 'Monthly Water Bill (₺)',
+              inputPlaceholder: 'e.g., 250',
+              buttonCalculate: 'Calculate',
+              resultsTitle: 'Calculation Results',
+              monthlyBill: 'Your Monthly Bill',
+              monthlySavings: 'Monthly Savings (30%)',
+              yearlySavings: 'Annual Savings',
+              fiveYearSavings: '5-Year Savings',
+              waterSavings: 'Water Saved',
+                            waterSavingsPrefix: 'Save',
+                            waterSavingsSuffix: 'million liters of water yearly!',
+              initialMessage: 'Enter your bill and discover your potential savings!',
+              savingsPromo: 'save',
+              savingsPromo2: 'annually!'
+            },
+            
+            // Pricing Section
+            pricing: {
+              title: 'Transparent',
+              titleHighlight: 'Pricing',
+              subtitle: 'Package options for every business',
+              
+              individualTitle: 'Individual',
+              individualSubtitle: '(Home Protection)',
+              individualDesc: 'Basic leak detection and mobile notifications.',
+              individualPrice: '64.99',
+              individualFeature1: 'Basic leak detection',
+              individualFeature2: 'Mobile notifications',
+              individualCta: 'Learn More',
+              
+              professionalTitle: 'Professional',
+              professionalSubtitle: '(Smart Savings)',
+              professionalDesc: 'AI-powered savings package',
+              professionalPrice: '10.99',
+              professionalPeriod: '/Month',
+              professionalNote: '+ Device Cost',
+              professionalBadge: 'Most Popular',
+              professionalFeature1: 'AI-powered anomaly detection',
+              professionalFeature2: 'Bill forecast',
+              professionalFeature3: '30% savings guidance',
+              professionalCta: 'Learn More',
+              
+              enterpriseTitle: 'Enterprise',
+              enterpriseSubtitle: '(Full Management)',
+              enterpriseDesc: 'Large-scale management and integration',
+              enterprisePrice: 'Get Quote',
+              enterpriseFeature1: 'LoRaWAN infrastructure',
+              enterpriseFeature2: 'Central management system',
+              enterpriseFeature3: '32.2% water loss prevention strategic reporting',
+              enterpriseCta: 'Get Quote',
+              
+              roiTitle: 'ROI',
+              roiText: 'HYDRA system pays for itself in an average of 18 months through water savings',
+              roiSubtext: 'Average payback period based on academic research findings'
+            },
+            
+            // AI Forecast Section
+            aiForecast: {
+              badge: 'AI FORECAST',
+              title: 'Artificial Intelligence',
+              titleHighlight: 'Water Consumption',
+              title2: 'Forecast',
+              description: 'Track actual consumption and AI forecast side by side in the chart below to proactively plan for future water needs.',
+              legend1: 'Gold: Actual Consumption',
+              legend2: 'Neon Blue: AI Forecast',
+              chartTitle: 'AI Water Consumption Forecast Chart',
+              chartSubtitle: 'Actual Consumption vs AI Forecast',
+              realConsumption: 'Actual Consumption',
+              aiPrediction: 'AI Prediction'
+            },
+            
+            // Testimonials Section
+            testimonials: {
+              title1: 'Our',
+              title2: 'References',
+              title3: 'and Social Proof',
+              subtitle: 'Real results from real customers',
+              
+              testimonial1Quote: '"We brought network losses under control. Thanks to Hydra\'s AI system, we achieved a 35% reduction in non-revenue water. This means millions of dollars in savings."',
+              testimonial1Name: 'İbrahim Çetin',
+              testimonial1Title: 'Mayor, İzmir',
+              
+              testimonial2Quote: '"We reduced expenses by 25%. Before installing Hydra, we were paying an extra $15-18 per month due to leaks. Now it\'s completely under control."',
+              testimonial2Name: 'Fatih Doğan',
+              testimonial2Title: 'Residential Complex Board Chairman',
+              
+              testimonial3Quote: '"Hydra gave us a competitive advantage in industrial water management. We reduced costs and met our sustainability goals by saving 28% water in the production process."',
+              testimonial3Name: 'Serkan Yılmaz',
+              testimonial3Title: 'General Manager, Textile Factory'
+            },
+            
+            // Demo Request Section
+            demo: {
+              sectionTitle: 'Discover Hydra',
+              sectionSubtitle: 'Schedule a personalized demo for your municipality, residential complex, or company. Our Hydra team will work with you to optimize your water-saving strategy.',
+              formTitle: 'Request a Demo',
+              labelName: 'Full Name',
+              placeholderName: 'e.g., John Doe',
+              labelInstitution: 'Organization',
+              optionMunicipality: 'Municipality',
+              optionResidential: 'Residential Complex',
+              optionCompany: 'Company',
+              optionOther: 'Other',
+              labelEmail: 'Email Address',
+              placeholderEmail: 'example@organization.com',
+              labelMessage: 'Message (Optional)',
+              placeholderMessage: 'Tell us about challenges in your water management process...',
+              buttonSubmit: 'Schedule Demo',
+              privacyNote: 'Your information is securely stored. We don\'t send spam.',
+              trustLabel1: 'Payback Period',
+              trustDesc1: 'Months to break even',
+              trustLabel2: 'System Reliability',
+              trustDesc2: 'Uninterrupted operation',
+              trustLabel3: 'Detection Speed',
+              trustDesc3: 'Detect in milliseconds'
+            },
+            
+            // Footer
+            footer: {
+              vision: '"Turning water into data, data into the future"',
+              visionDesc: 'We revolutionize water management with AI and IoT technology, preserving the value of every drop and building a sustainable future.',
+              quickLinks: 'Quick Links',
+              whyHydra: 'Why HYDRA?',
+              features: 'Features',
+              calculator: 'Calculator',
+              pricing: 'Pricing',
+              corporate: 'Corporate',
+              partnership: 'Partnership',
+              press: 'Press',
+              contact: 'Contact',
+              newsletter: 'Stay Informed',
+              newsletterDesc: 'Subscribe for water-saving tips, tech news, and exclusive offers.',
+              emailPlaceholder: 'Your email address',
+              subscribe: 'Subscribe',
+              dataSecure: '🔒 Your data is secure',
+              copyright: '© 2025 Hydra Project. All rights reserved.',
+              privacy: 'Privacy Policy',
+              terms: 'Terms of Use',
+              tech: 'Technology:'
+            },
+            
+            // Modal
+            modal: {
+              detailsTitle: 'Detailed Information',
+              loading: 'Loading content…',
+              error: 'Content could not be loaded. Please try again later.',
+              close: 'Close'
+            },
+            
+            // Misc
+            misc: {
+              monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+              monthsFull: ['January','February','March','April','May','June','July','August','September','October','November','December']
+            },
+            
+            // Dashboard
+            dashboard: {
+              sectionTitle: 'Live System',
+              sectionHighlight: 'Data',
+              statusOnline: 'System Online',
+              pressureTitle: 'Network Pressure',
+              pressureUnit: 'Bar',
+              flowTitle: 'Water Flow Rate',
+              flowUnit: 'L/min',
+              securityTitle: 'Hydra Security Shield',
+              securityDesc: 'AES-256 encryption active. No threats detected.'
+            },
+            
+            // Voice Command Options
+            options: {
+              sectionTitle: 'Boundless',
+              sectionHighlight: 'Control',
+              sectionSuffix: 'Options',
+              sectionSubtitle: 'The Hydra ecosystem puts every module you need on a single screen.',
+              statusLabel: 'Status:',
+              statusAnalyzing: 'Analyzing',
+              statusRealtime: 'Real-time',
+              mainCardTitle: 'AI Analytics Hub',
+              mainCardSubtitle: 'Smart Water Analytics',
+              trendTitle: 'Water Consumption Trend',
+              trendRange: '7-Day',
+              savingsGoal: 'Savings Target',
+              savingsGoalValue: '30%',
+              aiAnalysisActive: 'Real-time AI analysis active',
+              leakShieldTitle: 'Leak Shield',
+              leakDetection: 'Leak detection in progress...',
+              leakStatus: 'Status:',
+              leakSafe: 'Safe',
+              remoteAccessTitle: 'Remote Access',
+              connectedDevicesLabel: 'Connected Devices',
+              connectedDevicesValue: '500+',
+              dataSync: 'Data Sync Active',
+              integrationTitle: 'Integration Module',
+              integrationDesc: 'Compatible with Google Home, Alexa, and Apple HomeKit.',
+              voiceCommand1: '“Hey Siri, how many liters of water did we save today?”',
+              voiceCommand2: '“OK Google, show me this month’s water bill forecast.”',
+              voiceCommand3: '“Alexa, check if there is a leak in the bathroom.”'
+            },
+            
+            // How It Works Section
+            howItWorks: {
+              sectionTitle: 'How It Works',
+              sectionSubtitle: 'Retrofit IoT architecture, seamless field-to-cloud data flow, and AI-driven decisions catch water losses in milliseconds.',
+              step1Title: 'Retrofit Installation',
+              step1Desc: '15-minute easy install without touching existing infrastructure.',
+              step2Title: 'Cellular/LoRaWAN Data Uplink',
+              step2Desc: 'Sensor data flows securely to the cloud via cellular or LoRaWAN with no packet loss.',
+              step3Title: 'AI Decision Support',
+              step3Desc: 'AI detects leaks in milliseconds; triggers alerts, actions, and automated reports.',
+              installTime: '15-min install',
+              batteryLife: '10+ year battery life',
+              detectionSpeed: 'ms-level detection'
+            }
+          }
+        };
+
+        // Current Language (default: Turkish)
+        let currentLang = 'tr';
+
+        // Language Change Function
+        function changeLanguage(lang) {
+          if (!translations[lang]) {
+            console.error(`Language '${lang}' not found in translations`);
+            return;
+          }
+
+          // Update current language
+          currentLang = lang;
+
+          // Save to localStorage
+          localStorage.setItem('preferredLanguage', lang);
+
+          // Update all elements with data-i18n attribute
+          document.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            const keys = key.split('.');
+            let translation = translations[lang];
+
+            // Navigate through nested object
+            for (const k of keys) {
+              translation = translation?.[k];
+            }
+
+            if (translation) {
+              // Check if element has data-price attribute for currency formatting
+              if (element.hasAttribute('data-price')) {
+                const currencySymbol = translations[lang].currency.symbol;
+                element.textContent = `${currencySymbol}${translation}`;
+              } else {
+                element.textContent = translation;
+              }
+            } else {
+              console.warn(`Translation key '${key}' not found for language '${lang}'`);
+            }
+          });
+
+          // Update placeholders
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(inputEl => {
+            const key = inputEl.getAttribute('data-i18n-placeholder');
+            const keys = key.split('.');
+            let translation = translations[lang];
+            for (const k of keys) {
+              translation = translation?.[k];
+            }
+            if (translation) {
+              inputEl.setAttribute('placeholder', translation);
+            } else {
+              console.warn(`Placeholder key '${key}' not found for language '${lang}'`);
+            }
+          });
+
+          // Update language selector active state
+          document.querySelectorAll('.lang-selector span[data-lang]').forEach(span => {
+            if (span.getAttribute('data-lang') === lang) {
+              span.classList.add('active');
+            } else {
+              span.classList.remove('active');
+            }
+          });
+
+          // Update Chart.js month labels if charts exist
+          if (typeof Chart !== 'undefined') {
+            updateChartLanguage(lang);
+          }
+        }
+
+        // Update Chart.js labels with current language
+        function updateChartLanguage(lang) {
+          const monthLabels = translations[lang].misc.monthsShort;
+          
+          // Update AI Forecast Chart
+          if (window.aiForecastChartInstance) {
+            window.aiForecastChartInstance.data.labels = monthLabels;
+            window.aiForecastChartInstance.update();
+          }
+
+          // Update Mini Bento Chart (7-day chart uses different logic, skip for now)
+        }
+
+        // Initialize language on page load
+        function initializeLanguage() {
+          // Check localStorage for saved preference
+          const savedLang = localStorage.getItem('preferredLanguage');
+          
+          if (savedLang && translations[savedLang]) {
+            changeLanguage(savedLang);
+          } else {
+            // Default to Turkish
+            changeLanguage('tr');
+          }
+        }
+
+        // 0. Mobil Menü Toggle Fonksiyonu
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        // Hamburger menüyü aç/kapat
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Menü linklerine tıklandığında menüyü kapat
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 1. Preloader Kapat + Initialize Language
+        window.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            }
+            
+            // Initialize language from localStorage
+            initializeLanguage();
+            
+            // İlk yüklemede hesaplayıcıyı göster
+            calculateSavings();
+        });
+
+        // 2. Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        // 3. Dashboard Simülasyonu - Backend Entegrasyonlu
+        // Gerçek zamanlı dashboard verilerini backend'den çek
+        async function updateDashboardData() {
+            try {
+                const response = await fetch('http://localhost:5000/api/consumption/dashboard');
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    const data = result.data;
+                    
+                    // Dashboard değerlerini güncelle
+                    const p = document.getElementById('pressureVal');
+                    const f = document.getElementById('flowVal');
+                    
+                    if (p) p.innerText = (data.avgFlowRate || 4.2).toFixed(1);
+                    if (f) f.innerText = (data.todayConsumption / 100 || 12.5).toFixed(1);
+                    
+                    console.log('✅ Dashboard verisi güncellendi:', data);
+                } else {
+                    // Fallback: Simüle edilmiş veri
+                    updateSimulatedDashboard();
+                }
+            } catch (error) {
+                console.warn('⚠️ Dashboard verisi çekilemedi, simülasyon kullanılıyor:', error.message);
+                updateSimulatedDashboard();
+            }
+        }
+
+        // Fallback: Simüle edilmiş dashboard
+        function updateSimulatedDashboard() {
+            const p = document.getElementById('pressureVal');
+            const f = document.getElementById('flowVal');
+            if(p) p.innerText = (4.0 + Math.random() * 0.5).toFixed(1);
+            if(f) f.innerText = (12.0 + Math.random() * 1.5).toFixed(1);
+        }
+
+        // İlk yüklemede ve her 5 saniyede bir güncelle
+        updateDashboardData();
+        setInterval(updateDashboardData, 5000);
+
+        // 4. Tasarruf Hesaplayıcı Fonksiyonu
+        function calculateSavings() {
+            const monthlyBillInput = document.getElementById('monthlyBill').value;
+            const monthlyBill = parseFloat(monthlyBillInput) || 0;
+
+            if (monthlyBill <= 0) {
+                document.getElementById('savingsResult').classList.add('hidden');
+                document.getElementById('initialMessage').classList.remove('hidden');
+                return;
+            }
+
+            // %30 tasarruf hesaplaması
+            const monthlySavings = monthlyBill * 0.30;
+            const yearlySavings = monthlySavings * 12;
+            const fiveYearSavings = yearlySavings * 5;
+            const waterSavings = (monthlyBill / 100) * 0.30 * 12 * 9000; // Yaklaşık litre hesabı
+
+            // Sonuçları güncelle
+            document.getElementById('resultMonthly').innerText = monthlyBill.toFixed(2);
+            document.getElementById('resultMonthlySavings').innerText = monthlySavings.toFixed(2);
+            document.getElementById('resultYearlySavings').innerText = yearlySavings.toFixed(2);
+            document.getElementById('savingsAmount').innerText = yearlySavings.toFixed(2);
+            document.getElementById('resultFiveYear').innerText = fiveYearSavings.toFixed(2);
+            document.getElementById('resultKL').innerText = (waterSavings / 1000000).toFixed(1);
+
+            // Sonuç alanını göster, ilk mesajı gizle
+            document.getElementById('savingsResult').classList.remove('hidden');
+            document.getElementById('initialMessage').classList.add('hidden');
+        }
+
+        // İnput alanına enter basıldığında hesapla
+        document.getElementById('monthlyBill').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateSavings();
+        });
+
+        // 5. Bülten Kaydı Fonksiyonu
+        async function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const emailInput = form.querySelector('input[name="email"]');
+            const email = emailInput?.value?.trim();
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            console.log('Newsletter form submitted:', email); // Debug
+            
+            if (!email) {
+                showNotification('error', '❌ Hata', 'Lütfen geçerli bir e-posta adresi giriniz.', 'newsletter-notification');
+                return false;
+            }
+
+            // Gönderim durumuna getir
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Gönderiliyor...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            try {
+                console.log('Sending request to:', 'http://localhost:5000/api/demo/newsletter');
+                
+                const response = await fetch('http://localhost:5000/api/demo/newsletter', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email })
+                });
+
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('Response data:', result);
+
+                if (response.ok && result.success) {
+                    showNotification('success', '✅ Başarılı!', 'Bülten aboneliğiniz kaydedildi. Teşekkürler!', 'newsletter-notification');
+                    form.reset();
+                } else {
+                    showNotification('error', '❌ Hata', result.message || 'Abonelik kaydı başarısız oldu.', 'newsletter-notification');
+                }
+            } catch (error) {
+                console.error('Newsletter hatası:', error);
+                showNotification('error', '❌ Hata', 'Bağlantı hatası. Lütfen daha sonra tekrar deneyiniz.', 'newsletter-notification');
+            } finally {
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }
+            // Formun submit olmasını tamamen engellemek için sadece preventDefault yeterli
+                // Newsletter formunu JS ile dinle
+                document.addEventListener('DOMContentLoaded', function() {
+                  var newsletterForm = document.getElementById('newsletter-form');
+                  if(newsletterForm) {
+                    newsletterForm.addEventListener('submit', handleNewsletterSubmit);
+                  }
+                });
+        }
+
+        // 5.5 Demo Talep Formu Fonksiyonu
+        // Şık bildirim gösterme fonksiyonu
+        function showNotification(type, title, message, containerId = 'demo-notification') {
+          let notification = document.getElementById(containerId);
+
+          const icons = {
+            success: '<i class="fas fa-check-circle text-2xl"></i>',
+            error: '<i class="fas fa-exclamation-circle text-2xl"></i>',
+            warning: '<i class="fas fa-exclamation-triangle text-2xl"></i>'
+          };
+
+          const styles = {
+            success: 'bg-green-500/10 border-green-500 text-green-400',
+            error: 'bg-red-500/10 border-red-500 text-red-400',
+            warning: 'bg-yellow-500/10 border-yellow-500 text-yellow-400'
+          };
+
+          // Eğer belirtilen notification container yoksa, global bir toast oluştur
+          if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'global-notification';
+            notification.className = `fixed top-20 left-1/2 -translate-x-1/2 p-6 rounded-lg border shadow-2xl ${styles[type]} flex items-start gap-4 min-w-[400px] max-w-[600px]`; 
+            notification.style.backdropFilter = 'blur(12px)';
+            notification.style.webkitBackdropFilter = 'blur(12px)';
+            notification.style.zIndex = '9999';
+            notification.style.opacity = '0';
+            notification.style.transform = 'translate(-50%, -20px)';
+            notification.style.transition = 'all 0.3s ease-out';
+            document.body.appendChild(notification);
+            
+            // Animasyonu trigger et
+            setTimeout(() => {
+              notification.style.opacity = '1';
+              notification.style.transform = 'translate(-50%, 0)';
+            }, 10);
+          } else {
+            notification.className = `mt-4 p-4 rounded-lg border transition-all duration-500 transform ${styles[type]} flex items-start gap-3`;
+          }
+
+          notification.innerHTML = `
+            <div class="flex-shrink-0">${icons[type]}</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-lg mb-1">${title}</h4>
+              <p class="text-sm opacity-90">${message}</p>
+            </div>
+          `;
+
+          notification.classList.remove('hidden');
+
+          // 5 saniye sonra otomatik kapat
+          setTimeout(() => {
+            if (notification.id === 'global-notification') {
+              notification.style.opacity = '0';
+              notification.style.transform = 'translate(-50%, -20px)';
+              setTimeout(() => {
+                notification.remove();
+              }, 300);
+            } else {
+              notification.classList.add('opacity-0');
+              setTimeout(() => {
+                notification.classList.add('hidden');
+                notification.classList.remove('opacity-0');
+              }, 500);
+            }
+          }, 5000);
+        }
+
+        async function handleDemoSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const formData = new FormData(form);
+            
+            // Form verilerini topla
+            const name = formData.get('name');
+            const institution = formData.get('institution');
+            const email = formData.get('email');
+            const message = formData.get('message') || '';
+            
+            // Validasyon
+            if (!name || !email || !institution) {
+                showNotification('warning', '⚠️ Eksik Bilgi', 'Lütfen tüm zorunlu alanları doldurun.');
+                return false;
+            }
+
+            // Butonu devre dışı bırak ve loading state
+            const originalButtonText = submitButton.innerHTML;
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span class="ml-2">Gönderiliyor...</span>';
+            submitButton.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            try {
+                // Backend'e POST isteği gönder
+                const response = await fetch('http://localhost:5000/api/demo/request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        institution: institution,
+                        message: message,
+                        privacyConsent: true,
+                        newsletterSubscription: true,
+                        source: 'website',
+                        demoPreference: 'online',
+                    }),
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    // Başarılı bildirim
+                    const institutionNames = {
+                        'municipality': 'Belediye',
+                        'residential': 'Site Yönetimi',
+                        'company': 'Şirket',
+                        'other': 'Diğer'
+                    };
+                    
+                    showNotification(
+                        'success',
+                        '✅ Talebiniz Alındı!',
+                        `Teşekkürler ${name}! Demo talebiniz başarıyla kaydedildi. Hydra ekibimiz en kısa sürede ${email} adresinize dönüş yapacaktır.`
+                    );
+                    
+                    // Formu sıfırla
+                    form.reset();
+                    
+                    // Sayfayı yukarı kaydır (isteğe bağlı)
+                    setTimeout(() => {
+                        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 500);
+                } else {
+                    // Hata mesajı
+                    throw new Error(result.message || 'Bir hata oluştu');
+                }
+            } catch (error) {
+                console.error('Demo talep hatası:', error);
+                showNotification(
+                    'error',
+                    '❌ İşlem Başarısız',
+                    `Demo talebi gönderilemedi. Hata: ${error.message}. Lütfen daha sonra tekrar deneyin veya info@hydra.com adresinden bizimle iletişime geçin.`
+                );
+            } finally {
+                // Butonu tekrar aktif et
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+                submitButton.classList.remove('opacity-80', 'cursor-not-allowed');
+            }
+            
+            return false;
+        }
+
+        // Form event listener'ı ekle
+        document.addEventListener('DOMContentLoaded', () => {
+            const demoForm = document.getElementById('demo-form');
+            if (demoForm) {
+                demoForm.addEventListener('submit', handleDemoSubmit);
+            }
+        });
+
+        // 6. Animasyonları Başlat
+        if (typeof AOS !== 'undefined') {
+          AOS.init({ duration: 1000, once: true });
+        } else {
+          console.warn('⚠️ AOS yüklenmedi, animasyonlar devre dışı');
+        }
+        
+        if (typeof VanillaTilt !== 'undefined') {
+          VanillaTilt.init(document.querySelectorAll(".glass-card"), {
+              max: 10, speed: 400, glare: true, "max-glare": 0.2,
+          });
+        } else {
+          console.warn('⚠️ VanillaTilt yüklenmedi, tilt efektleri devre dışı');
+        }
+
+        // 7. Yapay Zeka Su Tüketim Tahmin Grafiği (Chart.js) - Backend Entegrasyonlu
+        (async function initAIForecastChart(){
+          try {
+            // DOM'un hazır olması için kısa bir bekleme
+            await new Promise(resolve => setTimeout(resolve, 100));
+            
+            const canvas = document.getElementById('aiForecastChart');
+            if (!canvas) {
+              console.error('❌ Canvas elemanı bulunamadı: aiForecastChart');
+              return;
+            }
+            
+            if (typeof Chart === 'undefined') {
+              console.error('❌ Chart.js yüklenmedi');
+              return;
+            }
+
+            // Eğer önceki bir Chart instance varsa, yok et
+            if (window.aiForecastChartInstance) {
+              window.aiForecastChartInstance.destroy();
+            }
+
+          // Neon glow plugin for line datasets
+          const glowPlugin = {
+            id: 'neonGlow',
+            afterDatasetsDraw(chart, args, pluginOptions) {
+              const {ctx} = chart;
+              chart.data.datasets.forEach((dataset, i) => {
+                const meta = chart.getDatasetMeta(i);
+                if (!meta || meta.hidden || meta.type !== 'line') return;
+                ctx.save();
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = dataset.borderColor || '#22d3ee';
+                ctx.lineWidth = (dataset.borderWidth || 2) + 1;
+                ctx.strokeStyle = dataset.borderColor || '#22d3ee';
+                ctx.beginPath();
+                meta.dataset.draw();
+                ctx.restore();
+              });
+            }
+          };
+
+          // Backend'den veri çek
+          let chartData;
+          try {
+            const response = await fetch('http://localhost:5000/api/consumption/monthly?months=12');
+            const result = await response.json();
+            
+            if (result.success && result.data) {
+              chartData = result.data;
+              console.log('✅ AI Forecast verisi backend\'den yüklendi:', result.data.metadata);
+            } else {
+              throw new Error('Veri yüklenemedi');
+            }
+          } catch (error) {
+            console.warn('⚠️ Backend\'den veri çekilemedi, varsayılan veri kullanılıyor:', error.message);
+            // Fallback: Varsayılan veri
+            chartData = {
+              labels: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+              datasets: [
+                {
+                  label: 'Gerçek Tüketim',
+                  data: [120, 115, 130, 125, 140, 150, 160, 158, 148, 142, 135, 130],
+                  borderColor: '#fbbf24',
+                  backgroundColor: 'rgba(251,191,36,0.12)',
+                },
+                {
+                  label: 'AI Tahmin',
+                  data: [118, 117, 128, 127, 138, 149, 157, 160, 150, 144, 136, 132],
+                  borderColor: '#22d3ee',
+                  backgroundColor: 'rgba(34,211,238,0.10)',
+                  borderDash: [4,3],
+                }
+              ]
+            };
+          }
+
+          // Chart.js instance oluştur
+          window.aiForecastChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: chartData.labels,
+              datasets: chartData.datasets.map(ds => ({
+                ...ds,
+                pointBackgroundColor: ds.borderColor,
+                pointHoverBackgroundColor: ds.borderColor,
+                tension: 0.38,
+                borderWidth: 3,
+                fill: false,
+              }))
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  labels: { color: '#cbd5e1', boxWidth: 12, usePointStyle: true }
+                },
+                tooltip: {
+                  backgroundColor: 'rgba(2,6,23,0.9)',
+                  titleColor: '#e2e8f0',
+                  bodyColor: '#e5e7eb',
+                  borderColor: 'rgba(212,175,55,0.3)',
+                  borderWidth: 1,
+                  padding: 10,
+                }
+              },
+              scales: {
+                x: {
+                  grid: { color: 'rgba(148,163,184,0.15)', borderColor: 'rgba(148,163,184,0.25)', drawBorder: false },
+                  ticks: { color: '#94a3b8', maxRotation: 0 }
+                },
+                y: {
+                  grid: { color: 'rgba(148,163,184,0.12)', borderColor: 'rgba(148,163,184,0.25)', drawBorder: false },
+                  ticks: { color: '#94a3b8' }
+                }
+              },
+              interaction: { intersect: false, mode: 'index' },
+              elements: { point: { radius: 3, hoverRadius: 5 } }
+            },
+            plugins: [glowPlugin]
+          });
+          } catch (error) {
+            console.error('❌ AI Forecast Chart hatası:', error);
+          }
+        })();
+
+        // BİTİŞ: AI Tahmin Grafiği
+        
+        // Mini Chart in Bento (Teknolojik Altyapı)
+        (function initMiniBentoChart(){
+          const el = document.getElementById('miniBentoChart');
+          if (!el) {
+            console.warn('⚠️ miniBentoChart canvas elementi bulunamadı');
+            return;
+          }
+          if (typeof Chart === 'undefined') {
+            console.warn('⚠️ Chart.js yüklenmedi');
+            return;
+          }
+          
+          try {
+            const ctx = el.getContext('2d');
+            if (!ctx) {
+              console.error('❌ Canvas context alınamadı');
+              return;
+            }
+            
+            const labels = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+            const real = [42, 48, 45, 50, 54, 53, 49];
+            const ai   = [41, 47, 46, 51, 52, 54, 50];
+            new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: 'Gerçek Tüketim',
+                  data: real,
+                  borderColor: '#fbbf24',
+                  backgroundColor: 'rgba(251,191,36,0.10)',
+                  tension: 0.35,
+                  borderWidth: 2,
+                  pointRadius: 0,
+                },
+                {
+                  label: 'AI Tahmin',
+                  data: ai,
+                  borderColor: '#22d3ee',
+                  backgroundColor: 'rgba(34,211,238,0.08)',
+                  borderDash: [4,3],
+                  tension: 0.35,
+                  borderWidth: 2,
+                  pointRadius: 0,
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { enabled: true, backgroundColor: 'rgba(2,6,23,0.9)', titleColor: '#e2e8f0', bodyColor: '#e5e7eb', borderColor: 'rgba(212,175,55,0.25)', borderWidth: 1, padding: 8 } },
+              scales: {
+                x: {
+                  grid: { color: 'rgba(148,163,184,0.08)', drawBorder: false },
+                  ticks: { color: '#94a3b8', font: { size: 10 } }
+                },
+                y: {
+                  grid: { color: 'rgba(148,163,184,0.08)', drawBorder: false },
+                  ticks: { color: '#94a3b8', font: { size: 10 } }
+                }
+              },
+              interaction: { intersect: false, mode: 'index' }
+            }
+          });
+          } catch (error) {
+            console.error('❌ Mini Bento Chart hatası:', error);
+          }
+        })();
+
+        // Modal: open/close + fetch #content
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContainer = document.getElementById('modalContainer');
+        const modalCloseBtn = document.getElementById('modalClose');
+        const modalContent = document.getElementById('modalContent');
+        const modalLoader = document.getElementById('modalLoader');
+        const modalTitle = document.getElementById('modalTitle');
+
+        function openModal(title = 'Detaylı Bilgi') {
+          if (!modalOverlay || !modalContainer) return;
+          modalTitle.textContent = title;
+          modalContent.classList.add('hidden');
+          modalLoader.classList.remove('hidden');
+          modalOverlay.classList.add('show');
+          modalOverlay.setAttribute('aria-hidden', 'false');
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+          requestAnimationFrame(() => { modalContainer.classList.add('enter'); });
+        }
+
+        function closeModal() {
+          if (!modalOverlay || !modalContainer) return;
+          modalContainer.classList.remove('enter');
+          setTimeout(() => {
+            modalOverlay.classList.remove('show');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+          }, 180);
+        }
+
+        modalCloseBtn?.addEventListener('click', closeModal);
+        modalOverlay?.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalOverlay?.classList.contains('show')) closeModal(); });
+
+        // Gizlilik Politikası Modal Fonksiyonu
+        function openPrivacyPolicy() {
+          openModal('Gizlilik Politikası');
+          const privacyContent = `
+            <div class="prose prose-invert max-w-none">
+              <p class="text-slate-400 text-sm mb-6"><strong>Son Güncelleme Tarihi:</strong> 24.12.2025</p>
+              
+              <p class="text-slate-300 leading-relaxed mb-6">
+                <strong>Hydra IoT</strong> olarak, kullanıcılarımızın kişisel verilerinin güvenliğine ve gizliliğine büyük önem veriyoruz. 
+                Bu Gizlilik Politikası, web sitemizi ziyaret ettiğinizde veya hizmetlerimizi kullandığınızda hangi verileri topladığımızı, 
+                bu verileri nasıl kullandığımızı ve haklarınızı açıklamaktadır.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">1. Toplanan Veriler</h3>
+              <p class="text-slate-300 mb-4">Hizmetlerimizi sunabilmek adına aşağıdaki verileri toplayabiliriz:</p>
+              <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6">
+                <li><strong>Kişisel Bilgiler:</strong> Ad, soyad, e-posta adresi gibi doğrudan sizin paylaştığınız bilgiler.</li>
+                <li><strong>Kullanım Verileri:</strong> IP adresiniz, tarayıcı türünüz, ziyaret ettiğiniz sayfalar ve sitemizde geçirdiğiniz süre gibi otomatik olarak toplanan teknik veriler.</li>
+                <li><strong>Çerezler (Cookies):</strong> Kullanıcı deneyiminizi iyileştirmek ve site trafiğini analiz etmek için çerezler kullanmaktayız.</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">2. Verilerin Kullanım Amacı</h3>
+              <p class="text-slate-300 mb-4">Topladığımız bilgileri şu amaçlarla kullanıyoruz:</p>
+              <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6">
+                <li>Web sitemizin işlevselliğini sağlamak ve optimize etmek.</li>
+                <li>Sizinle iletişim kurmak (destek talepleri, bültenler vb.).</li>
+                <li>Yasal yükümlülüklerimizi yerine getirmek.</li>
+                <li>Hizmetlerimizi analiz ederek geliştirmek.</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">3. Verilerin Paylaşımı</h3>
+              <p class="text-slate-300 mb-4">
+                Kişisel verileriniz, açık rızanız olmaksızın üçüncü taraflara satılmaz veya kiralanmaz. 
+                Ancak, aşağıdaki durumlarda paylaşım yapılabilir:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6">
+                <li><strong>Hizmet Sağlayıcılar:</strong> Barındırma (hosting), analiz veya ödeme sistemleri gibi teknik altyapı ortaklarımızla (sadece hizmetin ifası için gerekli olduğu ölçüde).</li>
+                <li><strong>Yasal Zorunluluklar:</strong> Yetkili kamu kurum ve kuruluşları tarafından yasal çerçevede talep edilmesi durumunda.</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">4. Veri Güvenliği</h3>
+              <p class="text-slate-300 mb-6">
+                Verilerinizi yetkisiz erişime, kayba veya kötüye kullanıma karşı korumak için endüstri standardı güvenlik önlemleri 
+                (SSL sertifikası, şifreleme vb.) kullanıyoruz. Ancak, internet üzerinden iletilen hiçbir yöntemin %100 güvenli olmadığını 
+                hatırlatmak isteriz.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">5. Kullanıcı Hakları (KVKK ve GDPR Uyarınca)</h3>
+              <p class="text-slate-300 mb-4">Dilediğiniz zaman bizimle iletişime geçerek şu haklarınızı kullanabilirsiniz:</p>
+              <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6">
+                <li>Verilerinizin işlenip işlenmediğini öğrenme.</li>
+                <li>Hatalı verilerinizin düzeltilmesini isteme.</li>
+                <li>Verilerinizin silinmesini veya anonim hale getirilmesini talep etme.</li>
+                <li>Veri işleme faaliyetlerine itiraz etme.</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">6. İletişim</h3>
+              <p class="text-slate-300 mb-4">
+                Gizlilik politikamızla ilgili her türlü soru ve öneriniz için bizimle aşağıdaki kanallar üzerinden iletişime geçebilirsiniz:
+              </p>
+              <ul class="list-none space-y-2 text-slate-300 mb-6">
+                <li><strong>E-posta:</strong> <a href="mailto:infohydraiot@gmail.com" class="text-gold-400 hover:text-gold-300">infohydraiot@gmail.com</a></li>
+                <li><strong>Web Sitesi:</strong> <a href="http://www.hydraiot.com" target="_blank" class="text-gold-400 hover:text-gold-300">www.hydraiot.com</a></li>
+              </ul>
+
+              <div class="mt-8 pt-6 border-t border-slate-700">
+                <p class="text-slate-400 text-sm italic">
+                  Bu gizlilik politikası, yasal gereklilikler veya hizmet değişiklikleri doğrultusunda güncellenebilir. 
+                  Güncellemeler bu sayfada yayınlanacaktır.
+                </p>
+              </div>
+            </div>
+          `;
+          modalLoader.classList.add('hidden');
+          modalContent.innerHTML = privacyContent;
+          modalContent.classList.remove('hidden');
+        }
+
+        // Kullanım Şartları Modal Fonksiyonu
+        function openTermsOfUse() {
+          openModal('Kullanım Şartları ve Koşulları');
+          const termsContent = `
+            <div class="prose prose-invert max-w-none">
+              <p class="text-slate-400 text-sm mb-6"><strong>Son Güncelleme Tarihi:</strong> 24.12.2025</p>
+              
+              <p class="text-slate-300 leading-relaxed mb-6">
+                Hydra web sitesine <a href="http://www.hydraiot.com" target="_blank" class="text-gold-400 hover:text-gold-300">www.hydraiot.com</a> hoş geldiniz. 
+                Bu siteyi ziyaret ederek veya hizmetlerimizi kullanarak, aşağıda belirtilen şartları kabul etmiş sayılırsınız. 
+                Eğer bu şartlardan herhangi birini kabul etmiyorsanız, lütfen siteyi kullanmayı durdurun.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">1. Fikri Mülkiyet Hakları</h3>
+              <p class="text-slate-300 mb-4">
+                Sitede yer alan tüm içerikler (metinler, grafikler, logolar, görseller, kodlar ve yazılımlar), 
+                aksi belirtilmedikçe Hydra'ya aittir ve uluslararası telif hakkı yasalarıyla korunmaktadır. 
+                Yazılı izin alınmadan bu içeriklerin kopyalanması, çoğaltılması veya ticari amaçla kullanılması yasaktır.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">2. Kullanım Kuralları</h3>
+              <p class="text-slate-300 mb-4">Sitemizi kullanırken aşağıdaki maddelere uymayı taahhüt edersiniz:</p>
+              <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6">
+                <li>Siteye veya sunucularımıza zarar verecek herhangi bir yazılım veya araç kullanmamak.</li>
+                <li>Diğer kullanıcıların deneyimini olumsuz etkileyecek faaliyetlerde bulunmamak.</li>
+                <li>Sitenin güvenliğini ihlal etmeye yönelik girişimlerde (hacking, veri madenciliği vb.) bulunmamak.</li>
+                <li>Yanıltıcı, yasa dışı veya etik dışı içerikler paylaşmamak.</li>
+              </ul>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">3. Sorumluluk Sınırlandırması</h3>
+              <p class="text-slate-300 mb-4">
+                Hydra, sitenin kesintisiz veya hatasız olacağını garanti etmez. Sitenin kullanımı sırasında oluşabilecek 
+                doğrudan veya dolaylı zararlardan (veri kaybı, kar kaybı, donanım hasarı vb.) firmamız sorumlu tutulamaz. 
+                Site içeriği "olduğu gibi" sunulmaktadır.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">4. Üçüncü Taraf Bağlantıları</h3>
+              <p class="text-slate-300 mb-4">
+                Sitemiz, kontrolümüz altında olmayan üçüncü taraf web sitelerine bağlantılar içerebilir. 
+                Bu sitelerin içeriklerinden veya gizlilik uygulamalarından sorumlu değiliz. 
+                Bağlantı verilen sitelerin kendi kullanım şartlarını incelemenizi öneririz.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">5. Değişiklik Hakları</h3>
+              <p class="text-slate-300 mb-4">
+                Bu kullanım şartlarını dilediğimiz zaman, önceden haber vermeksizin güncelleme hakkını saklı tutarız. 
+                Güncel şartlar sitede yayınlandığı andan itibaren geçerlilik kazanır. 
+                Kullanıcıların bu sayfayı düzenli olarak kontrol etmesi kendi sorumluluğundadır.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">6. Hesap Durdurma ve Fesih</h3>
+              <p class="text-slate-300 mb-4">
+                Kullanım şartlarının ihlal edilmesi durumunda, Hydra ilgili kullanıcının siteye erişimini 
+                bildirimde bulunmaksızın askıya alma veya tamamen sonlandırma hakkına sahiptir.
+              </p>
+
+              <h3 class="text-xl font-semibold text-gold-400 mb-4 mt-8">7. Uygulanacak Hukuk</h3>
+              <p class="text-slate-300 mb-4">
+                Bu şartlarla ilgili doğabilecek her türlü ihtilafta İstanbul/Ankara Mahkemeleri ve İcra Daireleri yetkilidir 
+                ve Türkiye Cumhuriyeti yasaları uygulanır.
+              </p>
+            </div>
+          `;
+          modalLoader.classList.add('hidden');
+          modalContent.innerHTML = termsContent;
+          modalContent.classList.remove('hidden');
+        }
+
+        async function loadModalContent(url) {
+          try {
+            const res = await fetch(url, { credentials: 'same-origin' });
+            const html = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const section = doc.querySelector('#content');
+            let toInject;
+            if (section) {
+              toInject = section.innerHTML;
+            } else if (doc.body) {
+              // Fallback: body içeriğini al, ama script ve style etiketlerini temizle
+              const clone = doc.body.cloneNode(true);
+              clone.querySelectorAll('script, style').forEach(el => el.remove());
+              toInject = clone.innerHTML;
+            } else {
+              toInject = html;
+            }
+            modalContent.innerHTML = toInject;
+          } catch (err) {
+            modalContent.innerHTML = '<p class="text-slate-300">İçerik yüklenemedi. Lütfen daha sonra tekrar deneyin.</p>';
+          } finally {
+            modalLoader.classList.add('hidden');
+            modalContent.classList.remove('hidden');
+          }
+        }
+
+        // Pricing buttons now open .html files in new tabs with target="_blank"
+        // No modal binding needed
+
+        // Header scroll effect (compact mode at 50px)
+        const headerNav = document.querySelector('nav');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+          const currentScrollY = window.scrollY;
+          
+          if (currentScrollY > 50) {
+            headerNav?.classList.add('scrolled');
+          } else {
+            headerNav?.classList.remove('scrolled');
+          }
+          
+          lastScrollY = currentScrollY;
+        }, { passive: true });
+    </script>
+  </body>
+</html>
